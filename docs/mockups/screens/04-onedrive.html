@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>04 · OneDrive — Vaultk</title>
+    <link rel="stylesheet" href="../tokens.css" />
+    <link rel="stylesheet" href="../mockup-shell.css" />
+    <link rel="stylesheet" href="../vaultk.css" />
+  </head>
+  <body class="mockup-screen">
+    <header class="vk-header">
+      <a href="02-open-vault.html" class="vk-icon-btn" aria-label="Volver">
+        <svg class="vk-svg" viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+      </a>
+      <div class="vk-header-title-wrap">
+        <h1 class="vk-header-title">OneDrive</h1>
+        <p class="vk-header-subtitle vk-hide-when-disconnected">• Cuenta Microsoft conectada</p>
+      </div>
+      <div class="vk-header-actions vk-hide-when-disconnected">
+        <button type="button" class="vk-icon-btn" data-set-state="menu" aria-label="Más opciones">
+          <svg class="vk-svg" viewBox="0 0 24 24"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="vk-main">
+      <!-- STATE 1: CONNECTED BROWSER -->
+      <section data-state-view="default" data-state-label="1. Explorar Drive" class="stack" style="gap: 12px;">
+        <div class="vk-field-box is-pill">
+          <svg class="vk-svg vk-svg-sm" viewBox="0 0 24 24" style="color: var(--text-muted);"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" class="vk-field-input" placeholder="Buscar archivos KDBX…" readonly />
+        </div>
+
+        <div class="vk-breadcrumbs">
+          <span>Mis archivos</span>
+          <span>›</span>
+          <strong>Seguridad</strong>
+        </div>
+
+        <div class="vk-card vk-card-compact">
+          <div class="vk-row">
+            <div class="vk-tile vk-tile-sm">
+              <svg class="vk-svg" viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+            </div>
+            <div class="vk-col">
+              <p class="vk-item-title">Respaldos 2026</p>
+              <p class="vk-item-meta">Carpeta</p>
+            </div>
+            <svg class="vk-svg" viewBox="0 0 24 24" style="color: var(--text-muted);"><polyline points="9 18 15 12 9 6"/></svg>
+          </div>
+        </div>
+
+        <button type="button" class="vk-card vk-card-compact vk-card-interactive" style="text-align: left;" data-set-state="details-sheet">
+          <div class="vk-row">
+            <div class="vk-tile vk-tile-sm">
+              <svg class="vk-svg" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+            </div>
+            <div class="vk-col">
+              <p class="vk-item-title">Personal.kdbx</p>
+              <p class="vk-item-meta">148.2 KB · Descargado</p>
+            </div>
+            <svg class="vk-svg" viewBox="0 0 24 24" style="color: var(--text-muted);"><polyline points="9 18 15 12 9 6"/></svg>
+          </div>
+        </button>
+
+        <button type="button" class="vk-card vk-card-compact vk-card-interactive" style="text-align: left;" data-set-state="details-sheet">
+          <div class="vk-row">
+            <div class="vk-tile vk-tile-sm">
+              <svg class="vk-svg" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+            </div>
+            <div class="vk-col">
+              <p class="vk-item-title">Familia.kdbx</p>
+              <p class="vk-item-meta">92.4 KB · Disponible en OneDrive</p>
+            </div>
+            <svg class="vk-svg" viewBox="0 0 24 24" style="color: var(--text-muted);"><polyline points="9 18 15 12 9 6"/></svg>
+          </div>
+        </button>
+      </section>
+
+      <!-- STATE 2: DISCONNECTED -->
+      <section data-state-view="disconnected" data-state-label="2. Sin conectar" class="stack" style="gap: 20px;">
+        <p class="vk-item-sub">
+          Conecta tu cuenta Microsoft para explorar y abrir tus archivos KDBX.
+        </p>
+
+        <div class="vk-card" style="padding: 32px 24px;">
+          <div class="vk-empty" style="padding: 0;">
+            <div class="vk-tile vk-tile-circle">
+              <svg class="vk-svg vk-svg-lg" viewBox="0 0 24 24"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>
+            </div>
+            <h3 style="font-size: var(--text-xl); margin-top: 6px;">Conecta tu OneDrive</h3>
+            <p>Tus vaults permanecerán cifrados en formato KDBX.</p>
+            <button type="button" class="vk-btn vk-btn-primary vk-btn-pill vk-btn-full" style="margin-top: 16px;" data-set-state="default">
+              Conectar cuenta
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- STATE 3: FILE DETAILS BOTTOM SHEET -->
+      <div
+        class="mockup-overlay vk-sheet-overlay"
+        data-state-view="details-sheet"
+        data-state-label="3. Detalles (Sheet)"
+        data-state-overlay="true"
+      >
+        <div class="mockup-sheet vk-sheet">
+          <div class="mockup-sheet-handle"></div>
+          <div class="vk-row" style="margin-bottom: 16px;">
+            <svg class="vk-svg" viewBox="0 0 24 24" style="color: var(--accent-primary);"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+            <h2 class="vk-header-title" style="flex: 1;">Detalles del archivo</h2>
+            <button type="button" class="vk-icon-btn is-muted" data-set-state="default" aria-label="Cerrar">
+              <svg class="vk-svg" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+          </div>
+
+          <div class="stack" style="gap: 10px; font-size: var(--text-sm);">
+            <div class="vk-row" style="justify-content: space-between;">
+              <span class="muted">Archivo</span>
+              <strong>Personal.kdbx</strong>
+            </div>
+            <div class="vk-row" style="justify-content: space-between;">
+              <span class="muted">Estado</span>
+              <span class="vk-status-inline vk-status-mint">Descargado (Copia local)</span>
+            </div>
+            <div class="vk-row" style="justify-content: space-between;">
+              <span class="muted">Tamaño</span>
+              <span>148.2 KB</span>
+            </div>
+            <div class="vk-row" style="justify-content: space-between;">
+              <span class="muted">Ubicación</span>
+              <span>OneDrive › Mis archivos › Seguridad</span>
+            </div>
+            <div class="vk-row" style="justify-content: space-between;">
+              <span class="muted">Última mod.</span>
+              <span>28 nov 2026, 14:18</span>
+            </div>
+            <div class="vk-row" style="justify-content: space-between;">
+              <span class="muted">Tipo</span>
+              <span>Base de datos KeePass (.kdbx)</span>
+            </div>
+          </div>
+
+          <p class="vk-item-meta" style="margin: 14px 0 18px;">
+            Copia local cifrada disponible para abrir sin conexión.
+          </p>
+
+          <div class="vk-row">
+            <button type="button" class="vk-btn vk-btn-outlined vk-btn-pill" style="flex: 1;" data-set-state="default">
+              Cerrar
+            </button>
+            <a href="01-unlock.html" class="vk-btn vk-btn-primary vk-btn-pill" style="flex: 1;">
+              Abrir
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- STATE 4: MENU OVERLAY -->
+      <div
+        class="mockup-overlay vk-menu-overlay"
+        data-state-view="menu"
+        data-state-label="4. Menú OneDrive"
+        data-state-overlay="true"
+      >
+        <div class="vk-menu">
+          <a href="05-cloud-copies.html" class="vk-menu-item">
+            <svg class="vk-svg vk-svg-sm" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Copias sin conexión
+          </a>
+          <button type="button" class="vk-menu-item" data-set-state="default">
+            <svg class="vk-svg vk-svg-sm" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            Comprobar acceso a OneDrive
+          </button>
+          <button type="button" class="vk-menu-item is-danger" data-set-state="disconnected">
+            <svg class="vk-svg vk-svg-sm" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+            Desconectar cuenta
+          </button>
+        </div>
+      </div>
+
+      <!-- STATE 5: ERROR -->
+      <section data-state-view="error" data-state-label="5. Error red" class="stack" style="gap: 12px;">
+        <div class="vk-field-box is-pill">
+          <svg class="vk-svg vk-svg-sm" viewBox="0 0 24 24" style="color: var(--text-muted);"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" class="vk-field-input" placeholder="Buscar archivos KDBX…" readonly />
+        </div>
+
+        <div class="vk-breadcrumbs">
+          <span>Mis archivos</span>
+          <span>›</span>
+          <strong>Seguridad</strong>
+        </div>
+
+        <div class="vk-empty" style="padding-top: 56px;">
+          <svg class="vk-svg vk-svg-lg vk-status-error" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          <p style="color: var(--status-error);">No se pudo mostrar esta carpeta. Comprueba la conexión y tu sesión.</p>
+          <button type="button" class="vk-btn vk-btn-primary vk-btn-pill" data-set-state="default">Reintentar</button>
+        </div>
+      </section>
+    </main>
+
+    <nav class="vk-bottom-nav" aria-label="Navegación principal">
+      <a href="01-unlock.html" class="vk-nav-item is-active">
+        <span class="vk-nav-pill">
+          <svg class="vk-svg" viewBox="0 0 24 24"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/></svg>
+        </span>
+        <span>Vault</span>
+      </a>
+      <a href="09-generator.html" class="vk-nav-item">
+        <span class="vk-nav-pill">
+          <svg class="vk-svg" viewBox="0 0 24 24"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></svg>
+        </span>
+        <span>Generador</span>
+      </a>
+      <a href="10-settings.html" class="vk-nav-item">
+        <span class="vk-nav-pill">
+          <svg class="vk-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </span>
+        <span>Ajustes</span>
+      </a>
+    </nav>
+
+    <script src="../mockup-shell.js"></script>
+  </body>
+</html>

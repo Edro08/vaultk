@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mockups — Vaultk</title>
+    <link rel="stylesheet" href="tokens.css" />
+    <link rel="stylesheet" href="mockup-shell.css" />
+  </head>
+  <body
+    class="mockup-shell"
+    data-default-viewport="mobile"
+    data-allowed-viewports="mobile,tablet"
+  >
+    <!-- Sidebar: Screen Inventory -->
+    <aside class="shell-sidebar">
+      <div class="shell-brand">
+        <h1 class="shell-brand-title">Vaultk</h1>
+        <p class="shell-brand-subtitle">Android KDBX · Interactive Mockups</p>
+      </div>
+
+      <nav class="shell-nav" aria-label="Pantallas de Vaultk">
+        <div class="shell-nav-label">Acceso y Almacenamiento</div>
+        <button
+          type="button"
+          class="shell-screen-btn is-active"
+          data-screen-mobile="screens/01-unlock.html"
+          data-viewport-hint="mobile"
+        >
+          <strong>01 · Desbloquear</strong>
+          <span>Llave maestra, biometría y cronómetro</span>
+        </button>
+
+        <button
+          type="button"
+          class="shell-screen-btn"
+          data-screen-mobile="screens/02-open-vault.html"
+          data-viewport-hint="mobile"
+        >
+          <strong>02 · Abrir Vault</strong>
+          <span>Dispositivo, OneDrive y recientes</span>
+        </button>
+
+        <button
+          type="button"
+          class="shell-screen-btn"
+          data-screen-mobile="screens/03-local-picker.html"
+          data-viewport-hint="mobile"
+        >
+          <strong>03 · Archivos Locales</strong>
+          <span>Explorador KDBX y búsqueda local</span>
+        </button>
+
+        <button
+          type="button"
+          class="shell-screen-btn"
+          data-screen-mobile="screens/04-onedrive.html"
+          data-viewport-hint="mobile"
+        >
+          <strong>04 · OneDrive</strong>
+          <span>Conexión MSAL, carpetas y detalles</span>
+        </button>
+
+        <button
+          type="button"
+          class="shell-screen-btn"
+          data-screen-mobile="screens/05-cloud-copies.html"
+          data-viewport-hint="mobile"
+        >
+          <strong>05 · Copias sin Conexión</strong>
+          <span>Sync, conflictos y log de operaciones</span>
+        </button>
+
+        <div class="shell-nav-label">Bóveda Abierta</div>
+        <button
+          type="button"
+          class="shell-screen-btn"
+          data-screen-mobile="screens/06-vault-content.html"
+          data-viewport-hint="mobile"
+        >
+          <strong>06 · Contenido del Vault</strong>
+          <span>Grupos, entradas, búsqueda y sync</span>
+        </button>
+
+        <button
+          type="button"
+          class="shell-screen-btn"
+          data-screen-mobile="screens/07-entry-detail.html"
+          data-viewport-hint="mobile"
+        >
+          <strong>07 · Detalle de Entrada</strong>
+          <span>Credenciales, TOTP, notas y propiedades</span>
+        </button>
+
+        <button
+          type="button"
+          class="shell-screen-btn"
+          data-screen-mobile="screens/08-entry-form.html"
+          data-viewport-hint="mobile"
+        >
+          <strong>08 · Formulario de Entrada</strong>
+          <span>Crear/editar, campos extra y adjuntos</span>
+        </button>
+
+        <div class="shell-nav-label">Herramientas y Ajustes</div>
+        <button
+          type="button"
+          class="shell-screen-btn"
+          data-screen-mobile="screens/09-generator.html"
+          data-viewport-hint="mobile"
+        >
+          <strong>09 · Generador</strong>
+          <span>Regla de longitud, entropía y copia</span>
+        </button>
+
+        <button
+          type="button"
+          class="shell-screen-btn"
+          data-screen-mobile="screens/10-settings.html"
+          data-viewport-hint="mobile"
+        >
+          <strong>10 · Ajustes</strong>
+          <span>Tema, seguridad, permisos y OneDrive</span>
+        </button>
+      </nav>
+
+      <div class="shell-sidebar-footer">
+        <span>docs/mockups</span>
+        <span>Vaultk</span>
+      </div>
+    </aside>
+
+    <!-- Topbar: Viewport & Theme Controls -->
+    <header class="shell-topbar">
+      <div class="shell-controls-group">
+        <span class="shell-control-label">Viewport</span>
+        <div class="segmented" role="group" aria-label="Viewport">
+          <button type="button" data-viewport-btn="mobile">Mobile</button>
+          <button type="button" data-viewport-btn="tablet">Tablet</button>
+          <button type="button" data-viewport-btn="desktop">Desktop</button>
+          <button type="button" data-viewport-btn="terminal">Terminal</button>
+          <button type="button" data-viewport-btn="fluid">Fluid</button>
+        </div>
+      </div>
+
+      <div class="shell-topbar-right">
+        <div class="shell-controls-group">
+          <span class="shell-control-label">App</span>
+          <div class="segmented" role="group" aria-label="Tema de la App">
+            <button type="button" data-app-theme-btn="light">Light</button>
+            <button type="button" data-app-theme-btn="dark">Dark</button>
+          </div>
+        </div>
+
+        <div class="shell-controls-group">
+          <span class="shell-control-label">Visor</span>
+          <div class="segmented" role="group" aria-label="Tema del Visor">
+            <button type="button" data-shell-theme-btn="light">Light</button>
+            <button type="button" data-shell-theme-btn="dark">Dark</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Preview Stage -->
+    <main id="shell-stage" class="shell-stage">
+      <div
+        id="shell-substate-bar"
+        class="shell-substate-bar"
+        role="group"
+        aria-label="Sub-estados y sub-acciones de la pantalla"
+      ></div>
+
+      <div class="viewport-meta">
+        <span id="viewport-meta-label">Mobile · 390 × 844</span>
+        <span>·</span>
+        <span>Navegación y sub-acciones clicables</span>
+      </div>
+
+      <div id="viewport-frame" class="viewport-frame" data-viewport="mobile">
+        <iframe
+          id="mockup-iframe"
+          class="viewport-iframe"
+          title="Vaultk Mockup Preview"
+        ></iframe>
+      </div>
+    </main>
+
+    <script src="mockup-shell.js"></script>
+  </body>
+</html>

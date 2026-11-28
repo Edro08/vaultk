@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>02 · Abrir Vault — Vaultk</title>
+    <link rel="stylesheet" href="../tokens.css" />
+    <link rel="stylesheet" href="../mockup-shell.css" />
+    <link rel="stylesheet" href="../vaultk.css" />
+  </head>
+  <body class="mockup-screen">
+    <header class="vk-header">
+      <a href="01-unlock.html" class="vk-icon-btn" aria-label="Volver">
+        <svg class="vk-svg" viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+      </a>
+      <div class="vk-header-title-wrap">
+        <h1 class="vk-header-title">Abrir vault</h1>
+      </div>
+    </header>
+
+    <main class="vk-main">
+      <!-- STATE 1: DEFAULT -->
+      <section data-state-view="default" data-state-label="1. Fuentes y recientes" class="stack" style="gap: 18px;">
+        <p class="vk-item-sub">Selecciona dónde está guardado tu archivo KDBX.</p>
+
+        <hr class="vk-divider" />
+
+        <div>
+          <p class="vk-section-label">DISPOSITIVO</p>
+          <a href="03-local-picker.html" class="vk-card vk-card-compact vk-card-interactive">
+            <div class="vk-row">
+              <div class="vk-tile">
+                <svg class="vk-svg" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+              </div>
+              <div class="vk-col">
+                <p class="vk-item-title">Archivos locales</p>
+                <p class="vk-item-sub">Explorar archivos KDBX del dispositivo</p>
+              </div>
+              <svg class="vk-svg is-muted" viewBox="0 0 24 24" style="color: var(--text-muted);"><polyline points="9 18 15 12 9 6"/></svg>
+            </div>
+          </a>
+        </div>
+
+        <hr class="vk-divider" />
+
+        <div>
+          <p class="vk-section-label">ALMACENAMIENTO EN LA NUBE</p>
+          <a href="04-onedrive.html" class="vk-card vk-card-compact vk-card-interactive">
+            <div class="vk-row">
+              <div class="vk-tile">
+                <svg class="vk-svg" viewBox="0 0 24 24"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>
+              </div>
+              <div class="vk-col">
+                <p class="vk-item-title">OneDrive</p>
+                <p class="vk-item-sub">Explorar archivos de tu cuenta</p>
+                <span class="vk-status-inline vk-status-mint">
+                  <svg class="vk-svg vk-svg-sm" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                  Cuenta conectada
+                </span>
+              </div>
+              <svg class="vk-svg" viewBox="0 0 24 24" style="color: var(--text-muted);"><polyline points="9 18 15 12 9 6"/></svg>
+            </div>
+          </a>
+        </div>
+
+        <hr class="vk-divider" />
+
+        <div class="stack" style="gap: 10px;">
+          <p class="vk-section-label" style="margin-bottom: 0;">TUS VAULTS RECIENTES</p>
+
+          <a href="01-unlock.html" class="vk-card vk-card-compact vk-card-interactive">
+            <div class="vk-row">
+              <div class="vk-tile">
+                <svg class="vk-svg" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+              </div>
+              <div class="vk-col">
+                <p class="vk-item-title">Personal.kdbx</p>
+                <p class="vk-item-sub">OneDrive · Disponible sin conexión</p>
+                <span class="vk-status-inline vk-status-mint">
+                  <svg class="vk-svg vk-svg-sm" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                  Sin cambios pendientes
+                </span>
+              </div>
+              <svg class="vk-svg" viewBox="0 0 24 24" style="color: var(--text-muted);"><polyline points="9 18 15 12 9 6"/></svg>
+            </div>
+          </a>
+
+          <div class="vk-card vk-card-compact">
+            <div class="vk-row">
+              <a href="01-unlock.html" class="vk-row" style="flex: 1; min-width: 0;">
+                <div class="vk-tile">
+                  <svg class="vk-svg" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+                </div>
+                <div class="vk-col">
+                  <p class="vk-item-title">Trabajo.kdbx</p>
+                  <p class="vk-item-sub">Dispositivo · Local</p>
+                  <span class="vk-status-inline vk-status-accent">
+                    <svg class="vk-svg vk-svg-sm" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                    Vault actual
+                  </span>
+                  <p class="vk-item-meta">Última apertura: 26 nov, 09:15</p>
+                </div>
+              </a>
+              <button type="button" class="vk-icon-btn is-muted" data-set-state="remove-dialog" aria-label="Opciones de Trabajo.kdbx">
+                <svg class="vk-svg" viewBox="0 0 24 24"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <a href="05-cloud-copies.html" class="vk-row" style="justify-content: center; padding: 10px 0; color: var(--vk-secondary); font-weight: 600; font-size: var(--text-sm);">
+          <svg class="vk-svg vk-svg-sm" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+          Gestionar copias sin conexión
+        </a>
+      </section>
+
+      <!-- STATE 2: EMPTY (Sin recientes) -->
+      <section data-state-view="empty" data-state-label="2. Sin recientes" class="stack" style="gap: 18px;">
+        <p class="vk-item-sub">Selecciona dónde está guardado tu archivo KDBX.</p>
+        <hr class="vk-divider" />
+        <div>
+          <p class="vk-section-label">DISPOSITIVO</p>
+          <a href="03-local-picker.html" class="vk-card vk-card-compact vk-card-interactive">
+            <div class="vk-row">
+              <div class="vk-tile">
+                <svg class="vk-svg" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+              </div>
+              <div class="vk-col">
+                <p class="vk-item-title">Archivos locales</p>
+                <p class="vk-item-sub">Explorar archivos KDBX del dispositivo</p>
+              </div>
+              <svg class="vk-svg" viewBox="0 0 24 24" style="color: var(--text-muted);"><polyline points="9 18 15 12 9 6"/></svg>
+            </div>
+          </a>
+        </div>
+        <div>
+          <p class="vk-section-label">ALMACENAMIENTO EN LA NUBE</p>
+          <a href="04-onedrive.html" class="vk-card vk-card-compact vk-card-interactive">
+            <div class="vk-row">
+              <div class="vk-tile">
+                <svg class="vk-svg" viewBox="0 0 24 24"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>
+              </div>
+              <div class="vk-col">
+                <p class="vk-item-title">OneDrive</p>
+                <p class="vk-item-sub">Explorar archivos de tu cuenta</p>
+                <span class="vk-item-meta">No conectada</span>
+              </div>
+              <svg class="vk-svg" viewBox="0 0 24 24" style="color: var(--text-muted);"><polyline points="9 18 15 12 9 6"/></svg>
+            </div>
+          </a>
+        </div>
+        <div>
+          <p class="vk-section-label">TUS VAULTS RECIENTES</p>
+          <div class="vk-card">
+            <div class="vk-empty">
+              <h3>Sin vaults recientes</h3>
+              <p>Los archivos seleccionados aparecerán aquí.</p>
+            </div>
+          </div>
+        </div>
+
+        <a href="05-cloud-copies.html" class="vk-row" style="justify-content: center; padding: 10px 0; color: var(--vk-secondary); font-weight: 600; font-size: var(--text-sm);">
+          <svg class="vk-svg vk-svg-sm" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+          Gestionar copias sin conexión
+        </a>
+      </section>
+
+      <!-- STATE 3: UNAVAILABLE RECENT DIALOG -->
+      <div
+        class="mockup-overlay vk-dialog-overlay"
+        data-state-view="unavailable-dialog"
+        data-state-label="3. Vault no disponible"
+        data-state-overlay="true"
+      >
+        <div class="vk-dialog">
+          <h2>Vault no disponible</h2>
+          <p class="vk-item-sub">
+            No se puede acceder a Trabajo.kdbx como archivo local. Vuelve a seleccionarlo desde Dispositivo; los enlaces SAF anteriores ya no se admiten.
+          </p>
+          <div class="vk-dialog-actions">
+            <button type="button" class="vk-btn vk-btn-text" data-set-state="default">Cancelar</button>
+            <a href="03-local-picker.html" class="vk-btn vk-btn-text">Localizar de nuevo</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- STATE 4: REMOVE RECENT CONFIRMATION DIALOG -->
+      <div
+        class="mockup-overlay vk-dialog-overlay"
+        data-state-view="remove-dialog"
+        data-state-label="4. Quitar de recientes"
+        data-state-overlay="true"
+      >
+        <div class="vk-dialog">
+          <h2>¿Quitar de recientes?</h2>
+          <p class="vk-item-sub">
+            Trabajo.kdbx se quitará del historial de Vaultk. El archivo no se borrará.
+          </p>
+          <div class="vk-dialog-actions">
+            <button type="button" class="vk-btn vk-btn-text" data-set-state="default">Cancelar</button>
+            <button type="button" class="vk-btn vk-btn-danger-text" data-set-state="default">Quitar de recientes</button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <nav class="vk-bottom-nav" aria-label="Navegación principal">
+      <a href="01-unlock.html" class="vk-nav-item is-active">
+        <span class="vk-nav-pill">
+          <svg class="vk-svg" viewBox="0 0 24 24"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/></svg>
+        </span>
+        <span>Vault</span>
+      </a>
+      <a href="09-generator.html" class="vk-nav-item">
+        <span class="vk-nav-pill">
+          <svg class="vk-svg" viewBox="0 0 24 24"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></svg>
+        </span>
+        <span>Generador</span>
+      </a>
+      <a href="10-settings.html" class="vk-nav-item">
+        <span class="vk-nav-pill">
+          <svg class="vk-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </span>
+        <span>Ajustes</span>
+      </a>
+    </nav>
+
+    <script src="../mockup-shell.js"></script>
+  </body>
+</html>
