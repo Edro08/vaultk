@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>06 · Contenido del Vault — Vaultk</title>
+    <link rel="stylesheet" href="../tokens.css" />
+    <link rel="stylesheet" href="../mockup-shell.css" />
+    <link rel="stylesheet" href="../vaultk.css" />
+  </head>
+  <body class="mockup-screen">
+    <header class="vk-header">
+      <div class="vk-header-title-wrap">
+        <h1 class="vk-header-title">Vaultk</h1>
+        <div class="vk-row" style="gap: 7px; margin-top: 2px;">
+          <span class="vk-dot vk-dot-green"></span>
+          <p class="vk-header-subtitle" style="margin: 0;">Personal · OneDrive · Sincronizado</p>
+        </div>
+      </div>
+      <div class="vk-header-actions">
+        <button type="button" class="vk-icon-btn" data-set-state="cloud-status" aria-label="Ver estado de sincronización" style="color: var(--status-success);">
+          <svg class="vk-svg" viewBox="0 0 24 24"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/><polyline points="9 13 11 15 15 11"/></svg>
+        </button>
+        <button type="button" class="vk-icon-btn" data-set-state="menu" aria-label="Más opciones">
+          <svg class="vk-svg" viewBox="0 0 24 24"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="vk-main has-fab">
+      <!-- STATE 1: DEFAULT (Grupo + Entradas) -->
+      <section data-state-view="default" data-state-label="1. Bóveda" class="stack" style="gap: 12px;">
+        <div class="vk-field-box">
+          <svg class="vk-svg vk-svg-sm" viewBox="0 0 24 24" style="color: var(--text-muted);"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" class="vk-field-input" placeholder="Buscar en el vault…" readonly />
+        </div>
+
+        <p class="vk-subsection-label">Grupo</p>
+        <button type="button" class="vk-card vk-card-compact vk-card-interactive" style="text-align: left;" data-set-state="group-sheet">
+          <div class="vk-row">
+            <div class="vk-tile">
+              <svg class="vk-svg" viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+            </div>
+            <p class="vk-item-title" style="flex: 1;">Raíz › Servicios</p>
+            <svg class="vk-svg" viewBox="0 0 24 24" style="color: var(--text-muted);"><polyline points="9 18 15 12 9 6"/></svg>
+          </div>
+        </button>
+
+        <p class="vk-subsection-label" style="margin-top: 6px;">Entradas</p>
+
+        <a href="07-entry-detail.html" class="vk-card vk-card-compact vk-card-interactive">
+          <div class="vk-row">
+            <div class="vk-tile">
+              <svg class="vk-svg" viewBox="0 0 24 24"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></svg>
+            </div>
+            <div class="vk-col">
+              <p class="vk-item-title">GitHub</p>
+              <p class="vk-item-sub">edro08@proton.me</p>
+            </div>
+          </div>
+        </a>
+
+        <a href="07-entry-detail.html" class="vk-card vk-card-compact vk-card-interactive">
+          <div class="vk-row">
+            <div class="vk-tile">
+              <svg class="vk-svg" viewBox="0 0 24 24"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></svg>
+            </div>
+            <div class="vk-col">
+              <p class="vk-item-title">Cloudflare</p>
+              <p class="vk-item-sub">ops@edro.dev</p>
+            </div>
+          </div>
+        </a>
+
+        <a href="07-entry-detail.html" class="vk-card vk-card-compact vk-card-interactive">
+          <div class="vk-row">
+            <div class="vk-tile">
+              <svg class="vk-svg" viewBox="0 0 24 24"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></svg>
+            </div>
+            <div class="vk-col">
+              <p class="vk-item-title">Banco Principal</p>
+              <p class="vk-item-sub">cliente.84920</p>
+            </div>
+          </div>
+        </a>
+
+        <a href="08-entry-form.html" class="vk-fab" aria-label="Nueva entrada">
+          <svg class="vk-svg" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </a>
+      </section>
+
+      <!-- STATE 2: GROUP PICKER BOTTOM SHEET -->
+      <div
+        class="mockup-overlay vk-sheet-overlay"
+        data-state-view="group-sheet"
+        data-state-label="2. Grupos (Sheet)"
+        data-state-overlay="true"
+      >
+        <div class="mockup-sheet vk-sheet stack" style="gap: 14px;">
+          <div class="mockup-sheet-handle" style="margin-bottom: 0;"></div>
+          <div class="vk-row">
+            <svg class="vk-svg" viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+            <h2 class="vk-header-title" style="flex: 1;">Explorar grupos</h2>
+            <button type="button" class="vk-icon-btn is-muted" data-set-state="default" aria-label="Cerrar">
+              <svg class="vk-svg" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+          </div>
+
+          <div>
+            <div class="vk-breadcrumbs">
+              <span>Raíz</span>
+              <span>›</span>
+              <strong>Servicios</strong>
+            </div>
+            <p class="vk-item-meta">2 subgrupos · 3 entradas</p>
+          </div>
+
+          <div class="vk-field-box" style="background: var(--bg-surface-muted); min-height: 44px; padding: 8px 14px;">
+            <svg class="vk-svg vk-svg-sm" viewBox="0 0 24 24" style="color: var(--text-muted);"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="text" class="vk-field-input" placeholder="Buscar grupo" readonly />
+          </div>
+
+          <div class="vk-row" style="justify-content: space-between;">
+            <strong>Subgrupos (2)</strong>
+            <span class="vk-chip">+ Nuevo grupo</span>
+          </div>
+
+          <div class="stack" style="gap: 8px;">
+            <div class="vk-card vk-card-compact">
+              <div class="vk-row">
+                <svg class="vk-svg" viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+                <div class="vk-col">
+                  <p class="vk-item-title">Desarrollo</p>
+                  <p class="vk-item-meta">Sin subgrupos · 12 entradas</p>
+                </div>
+              </div>
+            </div>
+            <div class="vk-card vk-card-compact">
+              <div class="vk-row">
+                <svg class="vk-svg" viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+                <div class="vk-col">
+                  <p class="vk-item-title">Finanzas</p>
+                  <p class="vk-item-meta">1 subgrupo · 5 entradas</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <button type="button" class="vk-btn vk-btn-primary vk-btn-pill vk-btn-full" data-set-state="default">
+            Usar grupo Servicios
+          </button>
+        </div>
+      </div>
+
+      <!-- STATE 3: CLOUD STATUS DIALOG -->
+      <div
+        class="mockup-overlay vk-dialog-overlay"
+        data-state-view="cloud-status"
+        data-state-label="3. Estado Cloud"
+        data-state-overlay="true"
+      >
+        <div class="vk-dialog">
+          <h2>Estado de sincronización</h2>
+          <div class="vk-row" style="gap: 8px;">
+            <span class="vk-dot vk-dot-green"></span>
+            <strong>OneDrive · copia privada</strong>
+          </div>
+          <span class="vk-status-inline vk-status-mint" style="font-size: var(--text-sm);">
+            ✓ Sincronizada · Sin cambios locales pendientes
+          </span>
+          <div class="stack" style="gap: 8px; font-size: var(--text-sm);">
+            <p class="vk-item-sub" style="color: var(--text-primary);">Origen: OneDrive</p>
+            <p class="vk-item-sub" style="color: var(--text-primary);">Archivo: Personal.kdbx</p>
+            <p class="vk-item-sub" style="color: var(--text-primary);">Tamaño: 148.2 KB (148210 bytes)</p>
+            <p class="vk-item-sub" style="color: var(--text-primary);">Última sinc. · 28 nov 2026, 14:18</p>
+            <p class="vk-item-meta">ETag base: "{8F3A9C12-44B1-49E0-A211}"</p>
+          </div>
+          <div class="vk-row" style="margin-top: 6px;">
+            <button type="button" class="vk-btn vk-btn-outlined vk-btn-pill" style="flex: 1;" data-set-state="default">Cancelar</button>
+            <button type="button" class="vk-btn vk-btn-primary vk-btn-pill" style="flex: 1;" data-set-state="default">Sincronizar</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- STATE 4: SAVING TRANSACTION DIALOG -->
+      <div
+        class="mockup-overlay vk-dialog-overlay"
+        data-state-view="saving"
+        data-state-label="4. Guardando KDBX"
+        data-state-overlay="true"
+      >
+        <div class="vk-dialog">
+          <div class="vk-row" style="gap: 16px;">
+            <div class="vk-spinner vk-spinner-lg"></div>
+            <div class="vk-col">
+              <h2 style="font-size: var(--text-lg);">Guardando vault…</h2>
+              <p class="vk-item-sub">Verificando archivo temporal</p>
+              <strong style="font-family: var(--font-mono);">00:00.8</strong>
+            </div>
+          </div>
+          <div class="vk-dialog-actions">
+            <button type="button" class="vk-btn vk-btn-text" data-set-state="default">Cerrar vista</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- STATE 5: OVERFLOW MENU -->
+      <div
+        class="mockup-overlay vk-menu-overlay"
+        data-state-view="menu"
+        data-state-label="5. Menú Vault"
+        data-state-overlay="true"
+      >
+        <div class="vk-menu">
+          <a href="01-unlock.html" class="vk-menu-item">
+            <svg class="vk-svg vk-svg-sm" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+            Bloquear vault
+          </a>
+          <a href="02-open-vault.html" class="vk-menu-item">
+            <svg class="vk-svg vk-svg-sm" viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+            Cambiar de vault
+          </a>
+          <hr class="vk-divider" />
+          <button type="button" class="vk-menu-item" data-set-state="cloud-status">
+            <svg class="vk-svg vk-svg-sm" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+            Sincronizar ahora
+          </button>
+          <button type="button" class="vk-menu-item" data-set-state="cloud-status">
+            <svg class="vk-svg vk-svg-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+            Ver estado
+          </button>
+          <button type="button" class="vk-menu-item" data-set-state="default">
+            <svg class="vk-svg vk-svg-sm" viewBox="0 0 24 24"><path d="m18.84 12.25 1.72-1.71h-.02a5.004 5.004 0 0 0-.12-7.07 5.006 5.006 0 0 0-6.95 0l-1.72 1.71"/><path d="m5.17 11.75-1.71 1.71a5.004 5.004 0 0 0 .12 7.07 5.006 5.006 0 0 0 6.95 0l1.71-1.71"/><line x1="2" y1="2" x2="22" y2="22"/></svg>
+            Desvincular
+          </button>
+          <hr class="vk-divider" />
+          <button type="button" class="vk-menu-item" data-set-state="default">
+            <svg class="vk-svg vk-svg-sm" viewBox="0 0 24 24"><path d="M12 11c0 3.517-1.009 6.799-2.753 9.571m-3.44-2.04l.054-.09A13.916 13.916 0 0 0 8 11a4 4 0 1 1 8 0c0 1.017-.07 2.019-.203 3m-2.118 6.844A21.88 21.88 0 0 0 15.171 17m3.839 1.132c.645-2.266.99-4.659.99-7.132A8 8 0 0 0 8 4.07M3 15.364c.64-1.319 1-2.8 1-4.364 0-1.457.39-2.823 1.07-4"/></svg>
+            Activar desbloqueo biométrico
+          </button>
+          <hr class="vk-divider" />
+          <a href="01-unlock.html" class="vk-menu-item is-danger">
+            <svg class="vk-svg vk-svg-sm" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+            Cerrar vault
+          </a>
+        </div>
+      </div>
+
+      <!-- STATE 6: EMPTY GROUP -->
+      <section data-state-view="empty" data-state-label="6. Grupo vacío" class="stack" style="gap: 12px;">
+        <div class="vk-field-box">
+          <svg class="vk-svg vk-svg-sm" viewBox="0 0 24 24" style="color: var(--text-muted);"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" class="vk-field-input" placeholder="Buscar en el vault…" readonly />
+        </div>
+
+        <p class="vk-subsection-label">Grupo</p>
+        <button type="button" class="vk-card vk-card-compact vk-card-interactive" style="text-align: left;" data-set-state="group-sheet">
+          <div class="vk-row">
+            <div class="vk-tile">
+              <svg class="vk-svg" viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+            </div>
+            <p class="vk-item-title" style="flex: 1;">Raíz › Servicios</p>
+            <svg class="vk-svg" viewBox="0 0 24 24" style="color: var(--text-muted);"><polyline points="9 18 15 12 9 6"/></svg>
+          </div>
+        </button>
+
+        <p class="vk-subsection-label" style="margin-top: 6px;">Entradas</p>
+        <div class="vk-card">
+          <div class="vk-empty">
+            <svg class="vk-svg vk-svg-lg" viewBox="0 0 24 24" style="color: var(--text-muted);"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+            <h3>Este grupo está vacío.</h3>
+            <p>Selecciona otro grupo para ver sus entradas.</p>
+          </div>
+        </div>
+
+        <a href="08-entry-form.html" class="vk-fab" aria-label="Nueva entrada">
+          <svg class="vk-svg" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </a>
+      </section>
+    </main>
+
+    <nav class="vk-bottom-nav" aria-label="Navegación principal">
+      <a href="06-vault-content.html" class="vk-nav-item is-active">
+        <span class="vk-nav-pill">
+          <svg class="vk-svg" viewBox="0 0 24 24"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/></svg>
+        </span>
+        <span>Vault</span>
+      </a>
+      <a href="09-generator.html" class="vk-nav-item">
+        <span class="vk-nav-pill">
+          <svg class="vk-svg" viewBox="0 0 24 24"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></svg>
+        </span>
+        <span>Generador</span>
+      </a>
+      <a href="10-settings.html" class="vk-nav-item">
+        <span class="vk-nav-pill">
+          <svg class="vk-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </span>
+        <span>Ajustes</span>
+      </a>
+    </nav>
+
+    <script src="../mockup-shell.js"></script>
+  </body>
+</html>

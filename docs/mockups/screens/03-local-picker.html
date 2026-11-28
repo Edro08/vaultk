@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>03 · Archivos Locales — Vaultk</title>
+    <link rel="stylesheet" href="../tokens.css" />
+    <link rel="stylesheet" href="../mockup-shell.css" />
+    <link rel="stylesheet" href="../vaultk.css" />
+  </head>
+  <body class="mockup-screen">
+    <header class="vk-header">
+      <a href="02-open-vault.html" class="vk-icon-btn" aria-label="Volver">
+        <svg class="vk-svg" viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+      </a>
+      <div class="vk-header-title-wrap">
+        <h1 class="vk-header-title">Dispositivo</h1>
+        <p class="vk-header-subtitle">/storage/emulated/0/Documents</p>
+      </div>
+    </header>
+
+    <main class="vk-main">
+      <!-- STATE 1: DEFAULT (Carpetas + KDBX locales) -->
+      <section data-state-view="default" data-state-label="1. Explorador" class="stack" style="gap: 12px;">
+        <div class="vk-field-box">
+          <svg class="vk-svg vk-svg-sm" viewBox="0 0 24 24" style="color: var(--text-muted);"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" class="vk-field-input" placeholder="Buscar archivos KDBX…" readonly />
+        </div>
+
+        <button type="button" class="vk-card vk-card-compact vk-card-interactive" style="text-align: left;" data-set-state="search">
+          <div class="vk-row">
+            <div class="vk-tile">
+              <svg class="vk-svg" viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+            </div>
+            <div class="vk-col">
+              <p class="vk-item-title">Backups</p>
+            </div>
+            <svg class="vk-svg vk-status-accent" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+          </div>
+        </button>
+
+        <div class="vk-card vk-card-compact">
+          <div class="vk-row">
+            <div class="vk-tile">
+              <svg class="vk-svg" viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+            </div>
+            <div class="vk-col">
+              <p class="vk-item-title">KeePass</p>
+            </div>
+            <svg class="vk-svg vk-status-accent" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+          </div>
+        </div>
+
+        <a href="01-unlock.html" class="vk-card vk-card-compact vk-card-interactive">
+          <div class="vk-row">
+            <div class="vk-tile">
+              <svg class="vk-svg" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+            </div>
+            <div class="vk-col">
+              <p class="vk-item-title">Trabajo.kdbx</p>
+            </div>
+            <svg class="vk-svg vk-status-accent" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+          </div>
+        </a>
+
+        <a href="01-unlock.html" class="vk-card vk-card-compact vk-card-interactive">
+          <div class="vk-row">
+            <div class="vk-tile">
+              <svg class="vk-svg" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+            </div>
+            <div class="vk-col">
+              <p class="vk-item-title">Personal_Backup.kdbx</p>
+            </div>
+            <svg class="vk-svg vk-status-accent" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+          </div>
+        </a>
+      </section>
+
+      <!-- STATE 2: SEARCH RESULTS (Con ruta padre visible) -->
+      <section data-state-view="search" data-state-label="2. Búsqueda" class="stack" style="gap: 12px;">
+        <div class="vk-field-box is-focused">
+          <svg class="vk-svg vk-svg-sm" viewBox="0 0 24 24" style="color: var(--text-muted);"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" class="vk-field-input" value="kdbx" readonly />
+          <button type="button" class="vk-icon-btn is-muted" data-set-state="default" style="width: 28px; height: 28px;" aria-label="Limpiar">
+            <svg class="vk-svg vk-svg-sm" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+
+        <a href="01-unlock.html" class="vk-card vk-card-compact vk-card-interactive">
+          <div class="vk-row">
+            <div class="vk-tile">
+              <svg class="vk-svg" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+            </div>
+            <div class="vk-col">
+              <p class="vk-item-title">Trabajo.kdbx</p>
+              <p class="vk-item-meta">/storage/emulated/0/Documents</p>
+            </div>
+            <svg class="vk-svg vk-status-accent" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+          </div>
+        </a>
+
+        <a href="01-unlock.html" class="vk-card vk-card-compact vk-card-interactive">
+          <div class="vk-row">
+            <div class="vk-tile">
+              <svg class="vk-svg" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+            </div>
+            <div class="vk-col">
+              <p class="vk-item-title">Archivo_2025.kdbx</p>
+              <p class="vk-item-meta">/storage/emulated/0/Documents/Backups</p>
+            </div>
+            <svg class="vk-svg vk-status-accent" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+          </div>
+        </a>
+      </section>
+
+      <!-- STATE 3: LOADING -->
+      <section data-state-view="loading" data-state-label="3. Cargando" class="stack" style="gap: 16px;">
+        <div class="vk-field-box">
+          <svg class="vk-svg vk-svg-sm" viewBox="0 0 24 24" style="color: var(--text-muted);"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" class="vk-field-input" placeholder="Buscar archivos KDBX…" disabled />
+        </div>
+        <div class="vk-empty" style="padding-top: 48px;">
+          <div class="vk-spinner vk-spinner-lg"></div>
+          <p>Explorando archivos locales…</p>
+        </div>
+      </section>
+
+      <!-- STATE 4: EMPTY -->
+      <section data-state-view="empty" data-state-label="4. Vacío" class="stack" style="gap: 12px;">
+        <div class="vk-field-box">
+          <svg class="vk-svg vk-svg-sm" viewBox="0 0 24 24" style="color: var(--text-muted);"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" class="vk-field-input" placeholder="Buscar archivos KDBX…" readonly />
+        </div>
+        <div class="vk-card">
+          <div class="vk-empty">
+            <svg class="vk-svg vk-svg-lg" viewBox="0 0 24 24" style="color: var(--text-muted);"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+            <h3>No se encontraron archivos KDBX en esta ubicación.</h3>
+          </div>
+        </div>
+      </section>
+
+      <!-- STATE 5: UNAVAILABLE (Sin permiso de acceso completo) -->
+      <section data-state-view="error" data-state-label="5. Sin permiso" class="stack" style="gap: 12px;">
+        <div class="vk-field-box">
+          <svg class="vk-svg vk-svg-sm" viewBox="0 0 24 24" style="color: var(--text-muted);"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" class="vk-field-input" placeholder="Buscar archivos KDBX…" readonly />
+        </div>
+        <div class="vk-card">
+          <div class="vk-empty">
+            <svg class="vk-svg vk-svg-lg vk-status-error" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            <h3>No se puede leer esta ubicación. Comprueba el permiso de acceso completo.</h3>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="../mockup-shell.js"></script>
+  </body>
+</html>

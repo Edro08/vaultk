@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>07 · Detalle de Entrada — Vaultk</title>
+    <link rel="stylesheet" href="../tokens.css" />
+    <link rel="stylesheet" href="../mockup-shell.css" />
+    <link rel="stylesheet" href="../vaultk.css" />
+  </head>
+  <body class="mockup-screen">
+    <header class="vk-header">
+      <a href="06-vault-content.html" class="vk-icon-btn" aria-label="Volver">
+        <svg class="vk-svg" viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+      </a>
+      <div class="vk-tile vk-tile-sm">
+        <svg class="vk-svg" viewBox="0 0 24 24"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></svg>
+      </div>
+      <div class="vk-header-title-wrap">
+        <h1 class="vk-header-title">GitHub</h1>
+        <p class="vk-header-subtitle">Servicios</p>
+      </div>
+      <div class="vk-header-actions">
+        <a href="08-entry-form.html" class="vk-icon-btn" aria-label="Editar">
+          <svg class="vk-svg" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+        </a>
+        <button type="button" class="vk-icon-btn" data-set-state="delete-dialog" aria-label="Más opciones">
+          <svg class="vk-svg" viewBox="0 0 24 24"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="vk-main">
+      <!-- STATE 1: DEFAULT (Credenciales + TOTP + Notas/Propiedades colapsadas) -->
+      <section data-state-view="default" data-state-label="1. Credenciales" class="stack" style="gap: 14px;">
+        <div class="vk-card vk-card-flush">
+          <div class="vk-row" style="padding: 14px 16px;">
+            <div class="vk-tile">
+              <svg class="vk-svg" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            </div>
+            <div class="vk-col">
+              <span class="vk-item-meta">Usuario</span>
+              <span style="font-size: var(--text-base);">edro08@proton.me</span>
+            </div>
+            <button type="button" class="vk-icon-btn is-accent" aria-label="Copiar usuario">
+              <svg class="vk-svg vk-svg-sm" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            </button>
+          </div>
+
+          <hr class="vk-divider" style="margin: 0;" />
+
+          <div class="vk-row" style="padding: 14px 16px;">
+            <div class="vk-tile">
+              <svg class="vk-svg" viewBox="0 0 24 24"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></svg>
+            </div>
+            <div class="vk-col">
+              <span class="vk-item-meta">Contraseña</span>
+              <span style="font-size: var(--text-base); letter-spacing: 0.12em;">••••••••••••</span>
+            </div>
+            <button type="button" class="vk-icon-btn is-accent" data-set-state="revealed" aria-label="Mostrar contraseña">
+              <svg class="vk-svg vk-svg-sm" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+            <button type="button" class="vk-icon-btn is-accent" aria-label="Copiar contraseña">
+              <svg class="vk-svg vk-svg-sm" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            </button>
+          </div>
+
+          <hr class="vk-divider" style="margin: 0;" />
+
+          <div class="vk-row" style="padding: 14px 16px;">
+            <div class="vk-tile">
+              <svg class="vk-svg" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+            </div>
+            <div class="vk-col">
+              <span class="vk-item-meta">URL</span>
+              <span style="font-size: var(--text-base);">https://github.com/login</span>
+            </div>
+            <button type="button" class="vk-icon-btn is-accent" aria-label="Abrir URL">
+              <svg class="vk-svg vk-svg-sm" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            </button>
+            <button type="button" class="vk-icon-btn is-accent" aria-label="Copiar URL">
+              <svg class="vk-svg vk-svg-sm" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- TOTP Card (68px SVG circular progress arc) -->
+        <div class="vk-card">
+          <div class="vk-row-top">
+            <div class="vk-tile">
+              <svg class="vk-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <div class="vk-col">
+              <p class="vk-item-title">Código TOTP</p>
+              <div class="vk-row" style="margin-top: 6px;">
+                <span style="font-size: 28px; font-weight: 700; font-family: var(--font-mono); color: var(--accent-primary); flex: 1; letter-spacing: 0.06em;">
+                  482 910
+                </span>
+                <button type="button" class="vk-icon-btn is-accent" aria-label="Copiar TOTP">
+                  <svg class="vk-svg vk-svg-sm" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                </button>
+                <div style="position: relative; width: 68px; height: 68px; flex-shrink: 0; display: flex; align-items: center; justify-content: center;">
+                  <svg width="68" height="68" viewBox="0 0 68 68" style="transform: rotate(-90deg);">
+                    <circle cx="34" cy="34" r="28" fill="none" stroke="var(--accent-soft)" stroke-width="5" />
+                    <circle cx="34" cy="34" r="28" fill="none" stroke="var(--accent-primary)" stroke-width="5" stroke-linecap="round" stroke-dasharray="175.93" stroke-dashoffset="64.5" />
+                  </svg>
+                  <span style="position: absolute; font-size: var(--text-xs); font-weight: 700;">19 s</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Notas (Colapsable) -->
+        <button type="button" class="vk-card vk-card-compact vk-card-interactive" style="text-align: left;" data-set-state="expanded">
+          <div class="vk-row">
+            <div class="vk-tile">
+              <svg class="vk-svg" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            </div>
+            <div class="vk-col">
+              <p class="vk-item-title">Notas</p>
+              <p class="vk-item-meta">Toca para desplegar notas</p>
+            </div>
+            <svg class="vk-svg" viewBox="0 0 24 24" style="color: var(--text-muted);"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+        </button>
+
+        <!-- Propiedades (Colapsable) -->
+        <button type="button" class="vk-card vk-card-compact vk-card-interactive" style="text-align: left;" data-set-state="expanded">
+          <div class="vk-row">
+            <div class="vk-tile">
+              <svg class="vk-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+            </div>
+            <div class="vk-col">
+              <p class="vk-item-title">Propiedades</p>
+              <p class="vk-item-meta">Grupo, fechas, etiquetas y UUID</p>
+            </div>
+            <svg class="vk-svg" viewBox="0 0 24 24" style="color: var(--text-muted);"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+        </button>
+      </section>
+
+      <!-- STATE 2: PASSWORD REVEALED (Pantalla completa con contraseña visible) -->
+      <section data-state-view="revealed" data-state-label="2. Contraseña visible" class="stack" style="gap: 14px;">
+        <div class="vk-card vk-card-flush">
+          <div class="vk-row" style="padding: 14px 16px;">
+            <div class="vk-tile">
+              <svg class="vk-svg" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            </div>
+            <div class="vk-col">
+              <span class="vk-item-meta">Usuario</span>
+              <span style="font-size: var(--text-base);">edro08@proton.me</span>
+            </div>
+            <button type="button" class="vk-icon-btn is-accent" aria-label="Copiar usuario">
+              <svg class="vk-svg vk-svg-sm" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            </button>
+          </div>
+
+          <hr class="vk-divider" style="margin: 0;" />
+
+          <div class="vk-row" style="padding: 14px 16px;">
+            <div class="vk-tile">
+              <svg class="vk-svg" viewBox="0 0 24 24"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></svg>
+            </div>
+            <div class="vk-col">
+              <span class="vk-item-meta">Contraseña</span>
+              <span style="font-size: var(--text-base); font-family: var(--font-mono); word-break: break-all;">K9#mP2$vL8qR!x4T</span>
+            </div>
+            <button type="button" class="vk-icon-btn is-accent" data-set-state="default" aria-label="Ocultar contraseña">
+              <svg class="vk-svg vk-svg-sm" viewBox="0 0 24 24"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" y1="2" x2="22" y2="22"/></svg>
+            </button>
+            <button type="button" class="vk-icon-btn is-accent" aria-label="Copiar contraseña">
+              <svg class="vk-svg vk-svg-sm" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            </button>
+          </div>
+
+          <hr class="vk-divider" style="margin: 0;" />
+
+          <div class="vk-row" style="padding: 14px 16px;">
+            <div class="vk-tile">
+              <svg class="vk-svg" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+            </div>
+            <div class="vk-col">
+              <span class="vk-item-meta">URL</span>
+              <span style="font-size: var(--text-base);">https://github.com/login</span>
+            </div>
+            <button type="button" class="vk-icon-btn is-accent" aria-label="Abrir URL">
+              <svg class="vk-svg vk-svg-sm" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            </button>
+            <button type="button" class="vk-icon-btn is-accent" aria-label="Copiar URL">
+              <svg class="vk-svg vk-svg-sm" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="vk-card">
+          <div class="vk-row-top">
+            <div class="vk-tile">
+              <svg class="vk-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <div class="vk-col">
+              <p class="vk-item-title">Código TOTP</p>
+              <div class="vk-row" style="margin-top: 6px;">
+                <span style="font-size: 28px; font-weight: 700; font-family: var(--font-mono); color: var(--accent-primary); flex: 1; letter-spacing: 0.06em;">
+                  482 910
+                </span>
+                <button type="button" class="vk-icon-btn is-accent" aria-label="Copiar TOTP">
+                  <svg class="vk-svg vk-svg-sm" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                </button>
+                <div style="position: relative; width: 68px; height: 68px; flex-shrink: 0; display: flex; align-items: center; justify-content: center;">
+                  <svg width="68" height="68" viewBox="0 0 68 68" style="transform: rotate(-90deg);">
+                    <circle cx="34" cy="34" r="28" fill="none" stroke="var(--accent-soft)" stroke-width="5" />
+                    <circle cx="34" cy="34" r="28" fill="none" stroke="var(--accent-primary)" stroke-width="5" stroke-linecap="round" stroke-dasharray="175.93" stroke-dashoffset="64.5" />
+                  </svg>
+                  <span style="position: absolute; font-size: var(--text-xs); font-weight: 700;">19 s</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <button type="button" class="vk-card vk-card-compact vk-card-interactive" style="text-align: left;" data-set-state="expanded">
+          <div class="vk-row">
+            <div class="vk-tile">
+              <svg class="vk-svg" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            </div>
+            <div class="vk-col">
+              <p class="vk-item-title">Notas</p>
+              <p class="vk-item-meta">Toca para desplegar notas</p>
+            </div>
+            <svg class="vk-svg" viewBox="0 0 24 24" style="color: var(--text-muted);"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+        </button>
+
+        <button type="button" class="vk-card vk-card-compact vk-card-interactive" style="text-align: left;" data-set-state="expanded">
+          <div class="vk-row">
+            <div class="vk-tile">
+              <svg class="vk-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+            </div>
+            <div class="vk-col">
+              <p class="vk-item-title">Propiedades</p>
+              <p class="vk-item-meta">Grupo, fechas, etiquetas y UUID</p>
+            </div>
+            <svg class="vk-svg" viewBox="0 0 24 24" style="color: var(--text-muted);"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+        </button>
+      </section>
+
+      <!-- STATE 3: NOTES & PROPERTIES EXPANDED (Con credenciales + TOTP arriba) -->
+      <section data-state-view="expanded" data-state-label="3. Notas y Propiedades" class="stack" style="gap: 14px;">
+        <div class="vk-card vk-card-flush">
+          <div class="vk-row" style="padding: 14px 16px;">
+            <div class="vk-tile">
+              <svg class="vk-svg" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            </div>
+            <div class="vk-col">
+              <span class="vk-item-meta">Usuario</span>
+              <span style="font-size: var(--text-base);">edro08@proton.me</span>
+            </div>
+            <button type="button" class="vk-icon-btn is-accent" aria-label="Copiar usuario">
+              <svg class="vk-svg vk-svg-sm" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            </button>
+          </div>
+          <hr class="vk-divider" style="margin: 0;" />
+          <div class="vk-row" style="padding: 14px 16px;">
+            <div class="vk-tile">
+              <svg class="vk-svg" viewBox="0 0 24 24"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></svg>
+            </div>
+            <div class="vk-col">
+              <span class="vk-item-meta">Contraseña</span>
+              <span style="font-size: var(--text-base); letter-spacing: 0.12em;">••••••••••••</span>
+            </div>
+            <button type="button" class="vk-icon-btn is-accent" data-set-state="revealed" aria-label="Mostrar contraseña">
+              <svg class="vk-svg vk-svg-sm" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+            <button type="button" class="vk-icon-btn is-accent" aria-label="Copiar contraseña">
+              <svg class="vk-svg vk-svg-sm" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            </button>
+          </div>
+          <hr class="vk-divider" style="margin: 0;" />
+          <div class="vk-row" style="padding: 14px 16px;">
+            <div class="vk-tile">
+              <svg class="vk-svg" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+            </div>
+            <div class="vk-col">
+              <span class="vk-item-meta">URL</span>
+              <span style="font-size: var(--text-base);">https://github.com/login</span>
+            </div>
+            <button type="button" class="vk-icon-btn is-accent" aria-label="Abrir URL">
+              <svg class="vk-svg vk-svg-sm" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            </button>
+            <button type="button" class="vk-icon-btn is-accent" aria-label="Copiar URL">
+              <svg class="vk-svg vk-svg-sm" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="vk-card">
+          <div class="vk-row-top">
+            <div class="vk-tile">
+              <svg class="vk-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <div class="vk-col">
+              <p class="vk-item-title">Código TOTP</p>
+              <div class="vk-row" style="margin-top: 6px;">
+                <span style="font-size: 28px; font-weight: 700; font-family: var(--font-mono); color: var(--accent-primary); flex: 1; letter-spacing: 0.06em;">
+                  482 910
+                </span>
+                <button type="button" class="vk-icon-btn is-accent" aria-label="Copiar TOTP">
+                  <svg class="vk-svg vk-svg-sm" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                </button>
+                <div style="position: relative; width: 68px; height: 68px; flex-shrink: 0; display: flex; align-items: center; justify-content: center;">
+                  <svg width="68" height="68" viewBox="0 0 68 68" style="transform: rotate(-90deg);">
+                    <circle cx="34" cy="34" r="28" fill="none" stroke="var(--accent-soft)" stroke-width="5" />
+                    <circle cx="34" cy="34" r="28" fill="none" stroke="var(--accent-primary)" stroke-width="5" stroke-linecap="round" stroke-dasharray="175.93" stroke-dashoffset="64.5" />
+                  </svg>
+                  <span style="position: absolute; font-size: var(--text-xs); font-weight: 700;">19 s</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="vk-card stack" style="gap: 12px;">
+          <div class="vk-row">
+            <div class="vk-tile">
+              <svg class="vk-svg" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            </div>
+            <div class="vk-col">
+              <p class="vk-item-title">Notas</p>
+              <p class="vk-item-meta">Códigos de recuperación y llaves SSH</p>
+            </div>
+            <button type="button" class="vk-icon-btn is-accent" aria-label="Copiar notas">
+              <svg class="vk-svg vk-svg-sm" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            </button>
+            <button type="button" class="vk-icon-btn is-muted" data-set-state="default" aria-label="Colapsar">
+              <svg class="vk-svg" viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15"/></svg>
+            </button>
+          </div>
+          <div style="background: var(--bg-surface-muted); border-radius: 12px; padding: 12px; font-size: var(--text-sm);">
+            Llave hardware YubiKey 5C registrada como 2FA principal. Códigos de respaldo impresos en caja fuerte.
+          </div>
+        </div>
+
+        <div class="vk-card stack" style="gap: 10px;">
+          <div class="vk-row">
+            <div class="vk-tile">
+              <svg class="vk-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+            </div>
+            <div class="vk-col">
+              <p class="vk-item-title">Propiedades</p>
+              <p class="vk-item-meta">Metadatos de la entrada KDBX</p>
+            </div>
+            <button type="button" class="vk-icon-btn is-muted" data-set-state="default" aria-label="Colapsar">
+              <svg class="vk-svg" viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15"/></svg>
+            </button>
+          </div>
+
+          <div class="vk-card vk-card-compact" style="background: var(--bg-surface-muted);">
+            <div class="vk-row">
+              <div class="vk-prop-icon-box">
+                <svg class="vk-svg vk-svg-sm" viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+              </div>
+              <div class="vk-col">
+                <span class="vk-item-meta">Grupo</span>
+                <p class="vk-item-title" style="font-size: var(--text-sm);">Servicios</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="vk-card vk-card-compact" style="background: var(--bg-surface-muted);">
+            <div class="vk-row">
+              <div class="vk-prop-icon-box">
+                <svg class="vk-svg vk-svg-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              </div>
+              <div class="vk-col">
+                <span class="vk-item-meta">Modificado</span>
+                <p class="vk-item-title" style="font-size: var(--text-sm);">28 nov 2026, 14:15</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="vk-card vk-card-compact" style="background: var(--bg-surface-muted);">
+            <span class="vk-item-meta">Etiquetas</span>
+            <div class="vk-row" style="gap: 6px; margin-top: 6px; flex-wrap: wrap;">
+              <span class="vk-chip">dev</span>
+              <span class="vk-chip">2fa</span>
+              <span class="vk-chip">trabajo</span>
+            </div>
+          </div>
+
+          <div class="vk-card vk-card-compact" style="background: var(--bg-surface-muted);">
+            <div class="vk-row">
+              <div class="vk-prop-icon-box">
+                <svg class="vk-svg vk-svg-sm" viewBox="0 0 24 24"><path d="M12 11c0 3.517-1.009 6.799-2.753 9.571m-3.44-2.04l.054-.09A13.916 13.916 0 0 0 8 11a4 4 0 1 1 8 0c0 1.017-.07 2.019-.203 3m-2.118 6.844A21.88 21.88 0 0 0 15.171 17m3.839 1.132c.645-2.266.99-4.659.99-7.132A8 8 0 0 0 8 4.07M3 15.364c.64-1.319 1-2.8 1-4.364 0-1.457.39-2.823 1.07-4"/></svg>
+              </div>
+              <div class="vk-col">
+                <span class="vk-item-meta">UUID</span>
+                <p style="margin: 2px 0 0; font-family: var(--font-mono); font-size: var(--text-xs); word-break: break-all;">9f4e2a81-7d3c-4e11-b81a-2204f9a3e109</p>
+              </div>
+            </div>
+          </div>
+
+          <button type="button" class="vk-btn vk-btn-outlined vk-btn-full" data-set-state="default">
+            <svg class="vk-svg vk-svg-sm" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            Copiar UUID
+          </button>
+        </div>
+      </section>
+
+      <!-- STATE 4: DELETE DIALOG -->
+      <div
+        class="mockup-overlay vk-dialog-overlay"
+        data-state-view="delete-dialog"
+        data-state-label="4. Eliminar entrada"
+        data-state-overlay="true"
+      >
+        <div class="vk-dialog">
+          <h2>¿Eliminar entrada?</h2>
+          <p class="vk-item-sub">
+            La entrada se moverá a la papelera de reciclaje del vault. Podrás restaurarla después.
+          </p>
+          <div class="vk-dialog-actions">
+            <button type="button" class="vk-btn vk-btn-text" data-set-state="default">Cancelar</button>
+            <a href="06-vault-content.html" class="vk-btn vk-btn-danger-text">Eliminar</a>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <nav class="vk-bottom-nav" aria-label="Navegación principal">
+      <a href="06-vault-content.html" class="vk-nav-item is-active">
+        <span class="vk-nav-pill">
+          <svg class="vk-svg" viewBox="0 0 24 24"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/></svg>
+        </span>
+        <span>Vault</span>
+      </a>
+      <a href="09-generator.html" class="vk-nav-item">
+        <span class="vk-nav-pill">
+          <svg class="vk-svg" viewBox="0 0 24 24"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></svg>
+        </span>
+        <span>Generador</span>
+      </a>
+      <a href="10-settings.html" class="vk-nav-item">
+        <span class="vk-nav-pill">
+          <svg class="vk-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </span>
+        <span>Ajustes</span>
+      </a>
+    </nav>
+
+    <script src="../mockup-shell.js"></script>
+  </body>
+</html>

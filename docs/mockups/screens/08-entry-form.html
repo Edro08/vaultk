@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>08 · Formulario de Entrada — Vaultk</title>
+    <link rel="stylesheet" href="../tokens.css" />
+    <link rel="stylesheet" href="../mockup-shell.css" />
+    <link rel="stylesheet" href="../vaultk.css" />
+  </head>
+  <body class="mockup-screen">
+    <header class="vk-header">
+      <button type="button" class="vk-icon-btn" data-set-state="discard-dialog" aria-label="Volver">
+        <svg class="vk-svg" viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+      </button>
+      <div class="vk-tile vk-tile-sm">
+        <svg class="vk-svg" viewBox="0 0 24 24"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></svg>
+      </div>
+      <div class="vk-header-title-wrap">
+        <h1 class="vk-header-title">Editar entrada</h1>
+        <p class="vk-header-subtitle">Servicios</p>
+      </div>
+      <div class="vk-header-actions">
+        <a href="07-entry-detail.html" class="vk-icon-btn is-accent" aria-label="Guardar">
+          <svg class="vk-svg" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+        </a>
+        <button type="button" class="vk-icon-btn" data-set-state="discard-dialog" aria-label="Más opciones">
+          <svg class="vk-svg" viewBox="0 0 24 24"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="vk-main">
+      <!-- STATE 1: DEFAULT (Formulario general + avanzado) -->
+      <section data-state-view="default" data-state-label="1. Formulario" class="stack" style="gap: 14px;">
+        <div class="vk-card stack" style="gap: 12px;">
+          <div class="vk-row">
+            <div class="vk-tile">
+              <svg class="vk-svg" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            </div>
+            <div class="vk-col">
+              <p class="vk-item-title">Información general</p>
+              <p class="vk-item-meta">Título, usuario, contraseña y URL</p>
+            </div>
+            <svg class="vk-svg" viewBox="0 0 24 24" style="color: var(--text-muted);"><polyline points="18 15 12 9 6 15"/></svg>
+          </div>
+
+          <div class="vk-field">
+            <span class="vk-field-label">Título *</span>
+            <div class="vk-field-box is-focused">
+              <svg class="vk-svg vk-svg-sm" viewBox="0 0 24 24" style="color: var(--text-muted);"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+              <input type="text" class="vk-field-input" value="GitHub" readonly />
+            </div>
+          </div>
+
+          <div class="vk-field">
+            <span class="vk-field-label">Usuario</span>
+            <div class="vk-field-box">
+              <svg class="vk-svg vk-svg-sm" viewBox="0 0 24 24" style="color: var(--text-muted);"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              <input type="text" class="vk-field-input" value="edro08@proton.me" readonly />
+            </div>
+          </div>
+
+          <div class="vk-field">
+            <span class="vk-field-label">Contraseña</span>
+            <div class="vk-field-box">
+              <svg class="vk-svg vk-svg-sm" viewBox="0 0 24 24" style="color: var(--text-muted);"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></svg>
+              <input type="password" class="vk-field-input" value="••••••••••••" readonly />
+              <button type="button" class="vk-icon-btn is-muted" style="width: 32px; height: 32px;" aria-label="Mostrar contraseña">
+                <svg class="vk-svg vk-svg-sm" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="vk-row">
+            <a href="09-generator.html" class="vk-btn vk-btn-outlined" style="flex: 1;">
+              <svg class="vk-svg vk-svg-sm" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1"/><circle cx="15.5" cy="8.5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="8.5" cy="15.5" r="1"/><circle cx="15.5" cy="15.5" r="1"/></svg>
+              Generar contraseña
+            </a>
+            <button type="button" class="vk-btn vk-btn-outlined">
+              <svg class="vk-svg vk-svg-sm" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+              Limpiar
+            </button>
+          </div>
+
+          <div class="vk-field">
+            <span class="vk-field-label">URL</span>
+            <div class="vk-field-box">
+              <svg class="vk-svg vk-svg-sm" viewBox="0 0 24 24" style="color: var(--text-muted);"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+              <input type="text" class="vk-field-input" value="https://github.com/login" readonly />
+            </div>
+          </div>
+
+          <div>
+            <span class="vk-field-label">Etiquetas</span>
+            <div class="vk-row" style="gap: 6px; margin-top: 6px; flex-wrap: wrap;">
+              <span class="vk-chip">dev ×</span>
+              <span class="vk-chip">2fa ×</span>
+              <span class="vk-chip">trabajo ×</span>
+            </div>
+          </div>
+
+          <div class="vk-row" style="justify-content: space-between; padding-top: 4px;">
+            <div class="vk-row" style="gap: 8px;">
+              <svg class="vk-svg vk-svg-sm" viewBox="0 0 24 24" style="color: var(--text-muted);"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              <span style="font-size: var(--text-sm);">Fecha de expiración</span>
+            </div>
+            <div class="vk-switch"></div>
+          </div>
+        </div>
+
+        <div class="vk-card stack" style="gap: 10px;">
+          <div class="vk-row">
+            <div class="vk-tile">
+              <svg class="vk-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            </div>
+            <div class="vk-col">
+              <p class="vk-item-title">Avanzado</p>
+              <p class="vk-item-meta">Campos personalizados, TOTP y PIN</p>
+            </div>
+            <svg class="vk-svg" viewBox="0 0 24 24" style="color: var(--text-muted);"><polyline points="18 15 12 9 6 15"/></svg>
+          </div>
+
+          <button type="button" class="vk-btn vk-btn-outlined vk-btn-full" data-set-state="custom-field-dialog">
+            + Añadir campo personalizado
+          </button>
+          <div class="vk-field">
+            <span class="vk-field-label">Secreto TOTP</span>
+            <div class="vk-field-box">
+              <svg class="vk-svg vk-svg-sm" viewBox="0 0 24 24" style="color: var(--text-muted);"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              <input type="password" class="vk-field-input" value="otpauth://totp/GitHub" readonly />
+              <button type="button" class="vk-icon-btn is-muted" style="width: 32px; height: 32px;" aria-label="Mostrar TOTP">
+                <svg class="vk-svg vk-svg-sm" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+          </div>
+          <button type="button" class="vk-btn vk-btn-outlined vk-btn-full">Escanear código QR TOTP</button>
+        </div>
+      </section>
+
+      <!-- STATE 2: CUSTOM FIELD DIALOG -->
+      <div
+        class="mockup-overlay vk-dialog-overlay"
+        data-state-view="custom-field-dialog"
+        data-state-label="2. Campo personalizado"
+        data-state-overlay="true"
+      >
+        <div class="vk-dialog">
+          <h2>Añadir campo</h2>
+          <div class="vk-field">
+            <span class="vk-field-label">Nombre del campo</span>
+            <div class="vk-field-box is-focused">
+              <input type="text" class="vk-field-input" value="Recovery Token" readonly />
+            </div>
+          </div>
+          <div class="vk-field">
+            <span class="vk-field-label">Valor</span>
+            <div class="vk-field-box">
+              <input type="password" class="vk-field-input" value="••••••••" readonly />
+            </div>
+          </div>
+          <div class="vk-row" style="gap: 10px;">
+            <span class="vk-chip">✓ Proteger valor en memoria</span>
+          </div>
+          <div class="vk-dialog-actions">
+            <button type="button" class="vk-btn vk-btn-text" data-set-state="default">Cancelar</button>
+            <button type="button" class="vk-btn vk-btn-text" data-set-state="default">Añadir</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- STATE 3: DISCARD DIALOG -->
+      <div
+        class="mockup-overlay vk-dialog-overlay"
+        data-state-view="discard-dialog"
+        data-state-label="3. Descartar cambios"
+        data-state-overlay="true"
+      >
+        <div class="vk-dialog">
+          <h2>¿Descartar cambios?</h2>
+          <p class="vk-item-sub">
+            Los cambios realizados en esta entrada no se guardarán.
+          </p>
+          <div class="vk-dialog-actions">
+            <button type="button" class="vk-btn vk-btn-text" data-set-state="default">Cancelar</button>
+            <a href="07-entry-detail.html" class="vk-btn vk-btn-danger-text">Descartar</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- STATE 4: VALIDATION ERROR (Formulario completo con errores inline) -->
+      <section data-state-view="error" data-state-label="4. Validación" class="stack" style="gap: 14px;">
+        <div class="vk-card stack" style="gap: 12px;">
+          <div class="vk-row">
+            <div class="vk-tile">
+              <svg class="vk-svg" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            </div>
+            <div class="vk-col">
+              <p class="vk-item-title">Información general</p>
+              <p class="vk-item-meta">Título, usuario, contraseña y URL</p>
+            </div>
+            <svg class="vk-svg" viewBox="0 0 24 24" style="color: var(--text-muted);"><polyline points="18 15 12 9 6 15"/></svg>
+          </div>
+
+          <div class="vk-field">
+            <span class="vk-field-label">Título *</span>
+            <div class="vk-field-box is-error">
+              <svg class="vk-svg vk-svg-sm" viewBox="0 0 24 24" style="color: var(--status-error);"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+              <input type="text" class="vk-field-input" placeholder="Ej. Correo personal" readonly />
+            </div>
+            <span class="vk-status-inline vk-status-error">El título es obligatorio.</span>
+          </div>
+
+          <div class="vk-field">
+            <span class="vk-field-label">Usuario</span>
+            <div class="vk-field-box">
+              <svg class="vk-svg vk-svg-sm" viewBox="0 0 24 24" style="color: var(--text-muted);"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              <input type="text" class="vk-field-input" value="edro08@proton.me" readonly />
+            </div>
+          </div>
+
+          <div class="vk-field">
+            <span class="vk-field-label">Contraseña</span>
+            <div class="vk-field-box">
+              <svg class="vk-svg vk-svg-sm" viewBox="0 0 24 24" style="color: var(--text-muted);"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></svg>
+              <input type="password" class="vk-field-input" value="••••••••••••" readonly />
+              <button type="button" class="vk-icon-btn is-muted" style="width: 32px; height: 32px;" aria-label="Mostrar contraseña">
+                <svg class="vk-svg vk-svg-sm" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="vk-row">
+            <a href="09-generator.html" class="vk-btn vk-btn-outlined" style="flex: 1;">
+              <svg class="vk-svg vk-svg-sm" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1"/><circle cx="15.5" cy="8.5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="8.5" cy="15.5" r="1"/><circle cx="15.5" cy="15.5" r="1"/></svg>
+              Generar contraseña
+            </a>
+            <button type="button" class="vk-btn vk-btn-outlined">
+              <svg class="vk-svg vk-svg-sm" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+              Limpiar
+            </button>
+          </div>
+
+          <div class="vk-field">
+            <span class="vk-field-label">URL</span>
+            <div class="vk-field-box">
+              <svg class="vk-svg vk-svg-sm" viewBox="0 0 24 24" style="color: var(--text-muted);"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+              <input type="text" class="vk-field-input" value="https://github.com/login" readonly />
+            </div>
+          </div>
+
+          <div>
+            <span class="vk-field-label">Etiquetas</span>
+            <div class="vk-row" style="gap: 6px; margin-top: 6px; flex-wrap: wrap;">
+              <span class="vk-chip">dev ×</span>
+              <span class="vk-chip">2fa ×</span>
+              <span class="vk-chip">trabajo ×</span>
+            </div>
+          </div>
+
+          <div class="vk-row" style="justify-content: space-between; padding-top: 4px;">
+            <div class="vk-row" style="gap: 8px;">
+              <svg class="vk-svg vk-svg-sm" viewBox="0 0 24 24" style="color: var(--text-muted);"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              <span style="font-size: var(--text-sm);">Fecha de expiración</span>
+            </div>
+            <div class="vk-switch"></div>
+          </div>
+        </div>
+
+        <div class="vk-card stack" style="gap: 10px;">
+          <div class="vk-row">
+            <div class="vk-tile">
+              <svg class="vk-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            </div>
+            <div class="vk-col">
+              <p class="vk-item-title">Avanzado</p>
+              <p class="vk-item-meta">Campos personalizados, TOTP y PIN</p>
+            </div>
+            <svg class="vk-svg" viewBox="0 0 24 24" style="color: var(--text-muted);"><polyline points="18 15 12 9 6 15"/></svg>
+          </div>
+
+          <button type="button" class="vk-btn vk-btn-outlined vk-btn-full" data-set-state="custom-field-dialog">
+            + Añadir campo personalizado
+          </button>
+          <div class="vk-field">
+            <span class="vk-field-label">Secreto TOTP</span>
+            <div class="vk-field-box is-error">
+              <svg class="vk-svg vk-svg-sm" viewBox="0 0 24 24" style="color: var(--status-error);"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              <input type="text" class="vk-field-input" value="invalid-secret!!!" readonly />
+              <button type="button" class="vk-icon-btn is-muted" style="width: 32px; height: 32px;" aria-label="Mostrar TOTP">
+                <svg class="vk-svg vk-svg-sm" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+            <span class="vk-status-inline vk-status-error">Secreto o URI TOTP no válido.</span>
+          </div>
+          <button type="button" class="vk-btn vk-btn-outlined vk-btn-full">Escanear código QR TOTP</button>
+        </div>
+      </section>
+    </main>
+
+    <nav class="vk-bottom-nav" aria-label="Navegación principal">
+      <a href="06-vault-content.html" class="vk-nav-item is-active">
+        <span class="vk-nav-pill">
+          <svg class="vk-svg" viewBox="0 0 24 24"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/></svg>
+        </span>
+        <span>Vault</span>
+      </a>
+      <a href="09-generator.html" class="vk-nav-item">
+        <span class="vk-nav-pill">
+          <svg class="vk-svg" viewBox="0 0 24 24"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></svg>
+        </span>
+        <span>Generador</span>
+      </a>
+      <a href="10-settings.html" class="vk-nav-item">
+        <span class="vk-nav-pill">
+          <svg class="vk-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </span>
+        <span>Ajustes</span>
+      </a>
+    </nav>
+
+    <script src="../mockup-shell.js"></script>
+  </body>
+</html>

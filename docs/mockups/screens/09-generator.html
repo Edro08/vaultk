@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>09 · Generador — Vaultk</title>
+    <link rel="stylesheet" href="../tokens.css" />
+    <link rel="stylesheet" href="../mockup-shell.css" />
+    <link rel="stylesheet" href="../vaultk.css" />
+  </head>
+  <body class="mockup-screen">
+    <header class="vk-header">
+      <div class="vk-header-title-wrap">
+        <h1 class="vk-header-title">Generador</h1>
+      </div>
+    </header>
+
+    <main class="vk-main">
+      <!-- STATE 1: GENERATED PASSWORD (Visible con coloreado sintáctico) -->
+      <section data-state-view="default" data-state-label="1. Contraseña generada" class="stack" style="gap: 12px;">
+        <!-- Card 1: Longitud con escala de regla y burbuja flotante -->
+        <div class="vk-card stack" style="gap: 12px;">
+          <div class="vk-row">
+            <div class="vk-tile">
+              <svg class="vk-svg" viewBox="0 0 24 24"><path d="M21.3 8.7 8.7 21.3c-1 1-2.5 1-3.4 0l-2.6-2.6c-1-1-1-2.5 0-3.4L15.3 2.7c1-1 2.5-1 3.4 0l2.6 2.6c1 1 1 2.5 0 3.4Z"/></svg>
+            </div>
+            <div class="vk-col">
+              <p class="vk-item-title">Longitud</p>
+              <p class="vk-item-meta">De 4 a 128 caracteres</p>
+            </div>
+            <div class="vk-field-box" style="width: 72px; min-height: 44px; padding: 6px; justify-content: center;">
+              <strong style="font-size: var(--text-lg);">20</strong>
+            </div>
+          </div>
+
+          <div class="vk-slider-wrap">
+            <div class="vk-slider-track">
+              <div class="vk-slider-active" style="width: 50%;"></div>
+              <div class="vk-slider-dots">
+                <span class="vk-slider-dot is-passed"></span>
+                <span class="vk-slider-dot is-passed"></span>
+                <span class="vk-slider-dot is-passed"></span>
+                <span class="vk-slider-dot is-passed"></span>
+                <span class="vk-slider-dot"></span>
+                <span class="vk-slider-dot"></span>
+                <span class="vk-slider-dot"></span>
+              </div>
+              <div class="vk-slider-thumb" style="left: 50%;">
+                <span class="vk-slider-bubble">20</span>
+              </div>
+            </div>
+            <div class="vk-ruler">
+              <span class="vk-ruler-mark"><span class="vk-ruler-tick"></span>4</span>
+              <span class="vk-ruler-mark"><span class="vk-ruler-tick"></span>8</span>
+              <span class="vk-ruler-mark"><span class="vk-ruler-tick"></span>12</span>
+              <span class="vk-ruler-mark is-selected"><span class="vk-ruler-tick"></span>20</span>
+              <span class="vk-ruler-mark"><span class="vk-ruler-tick"></span>32</span>
+              <span class="vk-ruler-mark"><span class="vk-ruler-tick"></span>64</span>
+              <span class="vk-ruler-mark"><span class="vk-ruler-tick"></span>128</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2: Tipos de caracteres -->
+        <div class="vk-card vk-card-flush">
+          <div class="vk-row" style="padding: 14px 16px;">
+            <div class="vk-tile">
+              <svg class="vk-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            </div>
+            <div class="vk-col">
+              <p class="vk-item-title">Tipos de caracteres</p>
+              <p class="vk-item-meta">Mayúsculas, minúsculas, números y símbolos</p>
+            </div>
+            <svg class="vk-svg" viewBox="0 0 24 24" style="color: var(--text-muted);"><polyline points="18 15 12 9 6 15"/></svg>
+          </div>
+          <hr class="vk-divider" style="margin: 0 16px;" />
+          <div class="vk-row" style="padding: 12px 16px; justify-content: space-between;">
+            <span>Mayúsculas (A-Z)</span><div class="vk-switch is-on"></div>
+          </div>
+          <hr class="vk-divider" style="margin: 0 16px;" />
+          <div class="vk-row" style="padding: 12px 16px; justify-content: space-between;">
+            <span>Minúsculas (a-z)</span><div class="vk-switch is-on"></div>
+          </div>
+          <hr class="vk-divider" style="margin: 0 16px;" />
+          <div class="vk-row" style="padding: 12px 16px; justify-content: space-between;">
+            <span>Números (0-9)</span><div class="vk-switch is-on"></div>
+          </div>
+          <hr class="vk-divider" style="margin: 0 16px;" />
+          <div class="vk-row" style="padding: 12px 16px; justify-content: space-between;">
+            <span>Símbolos (!@#$…)</span><div class="vk-switch is-on"></div>
+          </div>
+        </div>
+
+        <!-- Card 3: Contraseña generada -->
+        <div class="vk-card stack" style="gap: 12px;">
+          <div class="vk-row">
+            <div class="vk-tile">
+              <svg class="vk-svg" viewBox="0 0 24 24"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></svg>
+            </div>
+            <div class="vk-col">
+              <p class="vk-item-title">Vista previa</p>
+              <span class="vk-status-inline" style="color: var(--status-success);">125 bits · Segura</span>
+            </div>
+            <button type="button" class="vk-icon-btn is-muted" data-set-state="masked" aria-label="Ocultar contraseña">
+              <svg class="vk-svg vk-svg-sm" viewBox="0 0 24 24"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" y1="2" x2="22" y2="22"/></svg>
+            </button>
+          </div>
+
+          <div class="vk-mono-box">
+            <strong>V</strong><span style="color: #60a5fa;">9</span><span style="color: #f87171;">#</span>k<strong>M</strong><span style="color: #60a5fa;">4</span>q<span style="color: #f87171;">$</span><strong>P</strong>t<span style="color: #60a5fa;">7</span><strong>R</strong><span style="color: #f87171;">!</span>w<strong>X</strong><span style="color: #60a5fa;">2</span>n<span style="color: #f87171;">@</span><strong>Z</strong><span style="color: #60a5fa;">8</span>
+          </div>
+
+          <!-- 5-segment strength meter -->
+          <div style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px;">
+            <div style="height: 5px; border-radius: 3px; background: var(--status-success);"></div>
+            <div style="height: 5px; border-radius: 3px; background: var(--status-success);"></div>
+            <div style="height: 5px; border-radius: 3px; background: var(--status-success);"></div>
+            <div style="height: 5px; border-radius: 3px; background: var(--status-success);"></div>
+            <div style="height: 5px; border-radius: 3px; background: var(--status-success);"></div>
+          </div>
+        </div>
+
+        <div class="vk-row">
+          <button type="button" class="vk-btn vk-btn-outlined" style="flex: 1;">
+            <svg class="vk-svg vk-svg-sm" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+            Regenerar
+          </button>
+          <button type="button" class="vk-btn vk-btn-primary" style="flex: 1;">
+            <svg class="vk-svg vk-svg-sm" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            Copiar
+          </button>
+        </div>
+        <a href="08-entry-form.html" class="vk-btn vk-btn-primary vk-btn-full">
+          <svg class="vk-svg vk-svg-sm" viewBox="0 0 24 24"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></svg>
+          Usar en entrada
+        </a>
+      </section>
+
+      <!-- STATE 2: MASKED (Pantalla completa con vista previa oculta) -->
+      <section data-state-view="masked" data-state-label="2. Oculta" class="stack" style="gap: 12px;">
+        <div class="vk-card stack" style="gap: 12px;">
+          <div class="vk-row">
+            <div class="vk-tile">
+              <svg class="vk-svg" viewBox="0 0 24 24"><path d="M21.3 8.7 8.7 21.3c-1 1-2.5 1-3.4 0l-2.6-2.6c-1-1-1-2.5 0-3.4L15.3 2.7c1-1 2.5-1 3.4 0l2.6 2.6c1 1 1 2.5 0 3.4Z"/></svg>
+            </div>
+            <div class="vk-col">
+              <p class="vk-item-title">Longitud</p>
+              <p class="vk-item-meta">De 4 a 128 caracteres</p>
+            </div>
+            <div class="vk-field-box" style="width: 72px; min-height: 44px; padding: 6px; justify-content: center;">
+              <strong style="font-size: var(--text-lg);">20</strong>
+            </div>
+          </div>
+
+          <div class="vk-slider-wrap">
+            <div class="vk-slider-track">
+              <div class="vk-slider-active" style="width: 50%;"></div>
+              <div class="vk-slider-dots">
+                <span class="vk-slider-dot is-passed"></span>
+                <span class="vk-slider-dot is-passed"></span>
+                <span class="vk-slider-dot is-passed"></span>
+                <span class="vk-slider-dot is-passed"></span>
+                <span class="vk-slider-dot"></span>
+                <span class="vk-slider-dot"></span>
+                <span class="vk-slider-dot"></span>
+              </div>
+              <div class="vk-slider-thumb" style="left: 50%;">
+                <span class="vk-slider-bubble">20</span>
+              </div>
+            </div>
+            <div class="vk-ruler">
+              <span class="vk-ruler-mark"><span class="vk-ruler-tick"></span>4</span>
+              <span class="vk-ruler-mark"><span class="vk-ruler-tick"></span>8</span>
+              <span class="vk-ruler-mark"><span class="vk-ruler-tick"></span>12</span>
+              <span class="vk-ruler-mark is-selected"><span class="vk-ruler-tick"></span>20</span>
+              <span class="vk-ruler-mark"><span class="vk-ruler-tick"></span>32</span>
+              <span class="vk-ruler-mark"><span class="vk-ruler-tick"></span>64</span>
+              <span class="vk-ruler-mark"><span class="vk-ruler-tick"></span>128</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="vk-card vk-card-flush">
+          <div class="vk-row" style="padding: 14px 16px;">
+            <div class="vk-tile">
+              <svg class="vk-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            </div>
+            <div class="vk-col">
+              <p class="vk-item-title">Tipos de caracteres</p>
+              <p class="vk-item-meta">Mayúsculas, minúsculas, números y símbolos</p>
+            </div>
+            <svg class="vk-svg" viewBox="0 0 24 24" style="color: var(--text-muted);"><polyline points="18 15 12 9 6 15"/></svg>
+          </div>
+          <hr class="vk-divider" style="margin: 0 16px;" />
+          <div class="vk-row" style="padding: 12px 16px; justify-content: space-between;">
+            <span>Mayúsculas (A-Z)</span><div class="vk-switch is-on"></div>
+          </div>
+          <hr class="vk-divider" style="margin: 0 16px;" />
+          <div class="vk-row" style="padding: 12px 16px; justify-content: space-between;">
+            <span>Minúsculas (a-z)</span><div class="vk-switch is-on"></div>
+          </div>
+          <hr class="vk-divider" style="margin: 0 16px;" />
+          <div class="vk-row" style="padding: 12px 16px; justify-content: space-between;">
+            <span>Números (0-9)</span><div class="vk-switch is-on"></div>
+          </div>
+          <hr class="vk-divider" style="margin: 0 16px;" />
+          <div class="vk-row" style="padding: 12px 16px; justify-content: space-between;">
+            <span>Símbolos (!@#$…)</span><div class="vk-switch is-on"></div>
+          </div>
+        </div>
+
+        <div class="vk-card stack" style="gap: 12px;">
+          <div class="vk-row">
+            <div class="vk-tile">
+              <svg class="vk-svg" viewBox="0 0 24 24"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></svg>
+            </div>
+            <div class="vk-col">
+              <p class="vk-item-title">Vista previa</p>
+              <span class="vk-status-inline" style="color: var(--status-success);">125 bits · Segura</span>
+            </div>
+            <button type="button" class="vk-icon-btn is-muted" data-set-state="default" aria-label="Mostrar contraseña">
+              <svg class="vk-svg vk-svg-sm" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+          <div class="vk-mono-box" style="color: var(--text-muted); letter-spacing: 0.14em;">
+            ••••••••••••••••••••
+          </div>
+          <div style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px;">
+            <div style="height: 5px; border-radius: 3px; background: var(--status-success);"></div>
+            <div style="height: 5px; border-radius: 3px; background: var(--status-success);"></div>
+            <div style="height: 5px; border-radius: 3px; background: var(--status-success);"></div>
+            <div style="height: 5px; border-radius: 3px; background: var(--status-success);"></div>
+            <div style="height: 5px; border-radius: 3px; background: var(--status-success);"></div>
+          </div>
+        </div>
+
+        <div class="vk-row">
+          <button type="button" class="vk-btn vk-btn-outlined" style="flex: 1;">
+            <svg class="vk-svg vk-svg-sm" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+            Regenerar
+          </button>
+          <button type="button" class="vk-btn vk-btn-primary" style="flex: 1;">
+            <svg class="vk-svg vk-svg-sm" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            Copiar
+          </button>
+        </div>
+      </section>
+
+      <!-- STATE 3: VALIDATION ERROR (Sin tipos activos) -->
+      <section data-state-view="error" data-state-label="3. Sin tipos activos" class="stack" style="gap: 12px;">
+        <div class="vk-card stack" style="gap: 12px;">
+          <div class="vk-row">
+            <div class="vk-tile">
+              <svg class="vk-svg" viewBox="0 0 24 24"><path d="M21.3 8.7 8.7 21.3c-1 1-2.5 1-3.4 0l-2.6-2.6c-1-1-1-2.5 0-3.4L15.3 2.7c1-1 2.5-1 3.4 0l2.6 2.6c1 1 1 2.5 0 3.4Z"/></svg>
+            </div>
+            <div class="vk-col">
+              <p class="vk-item-title">Longitud</p>
+              <p class="vk-item-meta">De 4 a 128 caracteres</p>
+            </div>
+            <div class="vk-field-box" style="width: 72px; min-height: 44px; padding: 6px; justify-content: center;">
+              <strong style="font-size: var(--text-lg);">20</strong>
+            </div>
+          </div>
+
+          <div class="vk-slider-wrap">
+            <div class="vk-slider-track">
+              <div class="vk-slider-active" style="width: 50%;"></div>
+              <div class="vk-slider-dots">
+                <span class="vk-slider-dot is-passed"></span>
+                <span class="vk-slider-dot is-passed"></span>
+                <span class="vk-slider-dot is-passed"></span>
+                <span class="vk-slider-dot is-passed"></span>
+                <span class="vk-slider-dot"></span>
+                <span class="vk-slider-dot"></span>
+                <span class="vk-slider-dot"></span>
+              </div>
+              <div class="vk-slider-thumb" style="left: 50%;">
+                <span class="vk-slider-bubble">20</span>
+              </div>
+            </div>
+            <div class="vk-ruler">
+              <span class="vk-ruler-mark"><span class="vk-ruler-tick"></span>4</span>
+              <span class="vk-ruler-mark"><span class="vk-ruler-tick"></span>8</span>
+              <span class="vk-ruler-mark"><span class="vk-ruler-tick"></span>12</span>
+              <span class="vk-ruler-mark is-selected"><span class="vk-ruler-tick"></span>20</span>
+              <span class="vk-ruler-mark"><span class="vk-ruler-tick"></span>32</span>
+              <span class="vk-ruler-mark"><span class="vk-ruler-tick"></span>64</span>
+              <span class="vk-ruler-mark"><span class="vk-ruler-tick"></span>128</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="vk-card vk-card-flush">
+          <div class="vk-row" style="padding: 14px 16px;">
+            <div class="vk-tile">
+              <svg class="vk-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            </div>
+            <div class="vk-col">
+              <p class="vk-item-title">Tipos de caracteres</p>
+              <p class="vk-item-meta">Mayúsculas, minúsculas, números y símbolos</p>
+            </div>
+            <svg class="vk-svg" viewBox="0 0 24 24" style="color: var(--text-muted);"><polyline points="18 15 12 9 6 15"/></svg>
+          </div>
+          <hr class="vk-divider" style="margin: 0 16px;" />
+          <div class="vk-row" style="padding: 12px 16px; justify-content: space-between; cursor: pointer;" data-set-state="default">
+            <span>Mayúsculas (A-Z)</span><div class="vk-switch"></div>
+          </div>
+          <hr class="vk-divider" style="margin: 0 16px;" />
+          <div class="vk-row" style="padding: 12px 16px; justify-content: space-between;">
+            <span>Minúsculas (a-z)</span><div class="vk-switch"></div>
+          </div>
+          <hr class="vk-divider" style="margin: 0 16px;" />
+          <div class="vk-row" style="padding: 12px 16px; justify-content: space-between;">
+            <span>Números (0-9)</span><div class="vk-switch"></div>
+          </div>
+          <hr class="vk-divider" style="margin: 0 16px;" />
+          <div class="vk-row" style="padding: 12px 16px; justify-content: space-between;">
+            <span>Símbolos (!@#$…)</span><div class="vk-switch"></div>
+          </div>
+          <p class="vk-status-inline vk-status-error" style="padding: 10px 16px 14px; margin: 0;">
+            Activa al menos un tipo de carácter para generar una contraseña.
+          </p>
+        </div>
+
+        <div class="vk-row" style="opacity: 0.45;">
+          <button type="button" class="vk-btn vk-btn-outlined" style="flex: 1;" disabled>
+            <svg class="vk-svg vk-svg-sm" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+            Regenerar
+          </button>
+          <button type="button" class="vk-btn vk-btn-primary" style="flex: 1;" disabled>
+            <svg class="vk-svg vk-svg-sm" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            Copiar
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <nav class="vk-bottom-nav" aria-label="Navegación principal">
+      <a href="06-vault-content.html" class="vk-nav-item">
+        <span class="vk-nav-pill">
+          <svg class="vk-svg" viewBox="0 0 24 24"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/></svg>
+        </span>
+        <span>Vault</span>
+      </a>
+      <a href="09-generator.html" class="vk-nav-item is-active">
+        <span class="vk-nav-pill">
+          <svg class="vk-svg" viewBox="0 0 24 24"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></svg>
+        </span>
+        <span>Generador</span>
+      </a>
+      <a href="10-settings.html" class="vk-nav-item">
+        <span class="vk-nav-pill">
+          <svg class="vk-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </span>
+        <span>Ajustes</span>
+      </a>
+    </nav>
+
+    <script src="../mockup-shell.js"></script>
+  </body>
+</html>

@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>05 · Copias sin Conexión — Vaultk</title>
+    <link rel="stylesheet" href="../tokens.css" />
+    <link rel="stylesheet" href="../mockup-shell.css" />
+    <link rel="stylesheet" href="../vaultk.css" />
+  </head>
+  <body class="mockup-screen">
+    <header class="vk-header">
+      <a href="02-open-vault.html" class="vk-icon-btn" aria-label="Volver">
+        <svg class="vk-svg" viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+      </a>
+      <div class="vk-header-title-wrap">
+        <h1 class="vk-header-title">Copias sin conexión</h1>
+      </div>
+    </header>
+
+    <main class="vk-main">
+      <!-- STATE 1: DEFAULT (Copia sincronizada + Log de operaciones) -->
+      <section data-state-view="default" data-state-label="1. Copias listas" class="stack" style="gap: 14px;">
+        <p class="vk-item-sub">Vaults guardados en este dispositivo para abrirlos sin internet.</p>
+        <p class="vk-section-label" style="margin-bottom: 0;">COPIAS DISPONIBLES · 1</p>
+
+        <div class="vk-card stack" style="gap: 12px;">
+          <div class="vk-row-top">
+            <div class="vk-tile">
+              <svg class="vk-svg" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+            </div>
+            <div class="vk-col">
+              <p class="vk-item-title">Personal.kdbx</p>
+              <div class="vk-row" style="gap: 6px; flex-wrap: wrap;">
+                <span class="vk-chip vk-chip-green">En uso</span>
+              </div>
+              <div class="vk-row" style="gap: 5px; font-size: var(--text-xs); color: var(--text-muted);">
+                <svg class="vk-svg vk-svg-sm" style="width: 14px; height: 14px;" viewBox="0 0 24 24"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>
+                <span>OneDrive · edro@outlook.com</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="vk-row" style="gap: 8px; font-size: var(--text-xs); color: var(--text-muted);">
+            <svg class="vk-svg vk-svg-sm" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+            <span>148.2 KB</span>
+            <span style="opacity: 0.45;">|</span>
+            <svg class="vk-svg vk-svg-sm" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span>Descargada 28 nov · 2:18 PM</span>
+          </div>
+
+          <span class="vk-status-inline vk-status-mint" style="font-size: var(--text-sm);">
+            <svg class="vk-svg vk-svg-sm" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            Sin cambios locales pendientes
+          </span>
+
+          <div class="vk-row" style="gap: 8px;">
+            <a href="01-unlock.html" class="vk-btn vk-btn-primary vk-btn-pill" style="flex: 1;">
+              <svg class="vk-svg vk-svg-sm" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+              Abrir
+            </a>
+            <button type="button" class="vk-btn vk-btn-sync vk-btn-pill" data-set-state="syncing">
+              <svg class="vk-svg vk-svg-sm" viewBox="0 0 24 24"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>
+              Sincronizar
+            </button>
+            <button type="button" class="vk-icon-btn" style="background: var(--bg-surface-muted);" data-set-state="delete-dialog" aria-label="Opciones">
+              <svg class="vk-svg" viewBox="0 0 24 24"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Registro de operaciones expandido -->
+        <div class="vk-card vk-card-compact stack" style="gap: 10px;">
+          <div class="vk-row">
+            <svg class="vk-svg vk-status-accent" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <div class="vk-col">
+              <p class="vk-item-title">Registro de operaciones (sin secretos)</p>
+              <p class="vk-item-meta">3 operaciones · Sin secretos</p>
+            </div>
+            <svg class="vk-svg" viewBox="0 0 24 24" style="color: var(--text-muted);"><polyline points="18 15 12 9 6 15"/></svg>
+          </div>
+          <div class="stack" style="gap: 4px; padding-top: 4px; border-top: 1px solid var(--border-subtle);">
+            <p class="vk-item-meta">Subida verificada · 148210 B · ETag confirmado</p>
+            <p class="vk-item-meta">Intento de subida · 148210 B · If-Match enviado</p>
+            <p class="vk-item-meta">Guardado pendiente · 148210 B · Copia privada</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- STATE 2: CONFLICT -->
+      <section data-state-view="conflict" data-state-label="2. Conflicto" class="stack" style="gap: 14px;">
+        <p class="vk-item-sub">Vaults guardados en este dispositivo para abrirlos sin internet.</p>
+        <p class="vk-section-label" style="margin-bottom: 0;">COPIAS DISPONIBLES · 1</p>
+
+        <div class="vk-card stack" style="gap: 12px; border-color: var(--status-error);">
+          <div class="vk-row-top">
+            <div class="vk-tile">
+              <svg class="vk-svg" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+            </div>
+            <div class="vk-col">
+              <p class="vk-item-title">Personal.kdbx</p>
+              <div class="vk-row" style="gap: 6px; flex-wrap: wrap;">
+                <span class="vk-chip vk-chip-green">En uso</span>
+                <span class="vk-chip vk-chip-error">Conflicto</span>
+              </div>
+              <div class="vk-row" style="gap: 5px; font-size: var(--text-xs); color: var(--text-muted);">
+                <svg class="vk-svg vk-svg-sm" style="width: 14px; height: 14px;" viewBox="0 0 24 24"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>
+                <span>OneDrive · edro@outlook.com</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="vk-row" style="gap: 8px; font-size: var(--text-xs); color: var(--text-muted);">
+            <svg class="vk-svg vk-svg-sm" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+            <span>148.2 KB</span>
+            <span style="opacity: 0.45;">|</span>
+            <svg class="vk-svg vk-svg-sm" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span>Descargada 28 nov · 2:18 PM</span>
+          </div>
+
+          <span class="vk-status-inline vk-status-error" style="font-size: var(--text-sm);">
+            <svg class="vk-svg vk-svg-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            Conflicto: eliminación bloqueada
+          </span>
+          <p class="vk-item-meta">Copias de recuperación cifradas: 1</p>
+          <p class="vk-item-meta">
+            Versión local: 148210 B (base "a1f9…") · Versión en OneDrive: 150120 B ("b4c2…")
+          </p>
+
+          <div class="vk-row" style="gap: 8px;">
+            <button type="button" class="vk-btn vk-btn-outlined" style="flex: 1; font-size: var(--text-xs); padding: 0 10px;" data-set-state="default">
+              Conservar versión local
+            </button>
+            <button type="button" class="vk-btn vk-btn-outlined" style="flex: 1; font-size: var(--text-xs); padding: 0 10px;" data-set-state="default">
+              Usar versión de OneDrive
+            </button>
+          </div>
+
+          <div class="vk-row" style="gap: 8px;">
+            <a href="01-unlock.html" class="vk-btn vk-btn-primary vk-btn-pill" style="flex: 1;">
+              <svg class="vk-svg vk-svg-sm" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+              Abrir
+            </a>
+            <button type="button" class="vk-icon-btn" style="background: var(--bg-surface-muted);" data-set-state="delete-dialog" aria-label="Opciones">
+              <svg class="vk-svg" viewBox="0 0 24 24"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="vk-card vk-card-compact">
+          <div class="vk-row">
+            <svg class="vk-svg vk-status-accent" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <div class="vk-col">
+              <p class="vk-item-title">Registro de operaciones (sin secretos)</p>
+              <p class="vk-item-meta">4 operaciones · Sin secretos</p>
+            </div>
+            <svg class="vk-svg" viewBox="0 0 24 24" style="color: var(--text-muted);"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+        </div>
+      </section>
+
+      <!-- STATE 3: SYNCING -->
+      <section data-state-view="syncing" data-state-label="3. Sincronizando" class="stack" style="gap: 14px;">
+        <p class="vk-item-sub">Vaults guardados en este dispositivo para abrirlos sin internet.</p>
+        <div class="vk-progress-track">
+          <div class="vk-progress-indeterminate"></div>
+        </div>
+        <p class="vk-item-sub">Comprobando estado en OneDrive…</p>
+
+        <p class="vk-section-label" style="margin-bottom: 0;">COPIAS DISPONIBLES · 1</p>
+
+        <div class="vk-card stack" style="gap: 12px;">
+          <div class="vk-row-top">
+            <div class="vk-tile">
+              <svg class="vk-svg" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+            </div>
+            <div class="vk-col">
+              <p class="vk-item-title">Personal.kdbx</p>
+              <div class="vk-row" style="gap: 6px; flex-wrap: wrap;">
+                <span class="vk-chip vk-chip-green">En uso</span>
+              </div>
+              <div class="vk-row" style="gap: 5px; font-size: var(--text-xs); color: var(--text-muted);">
+                <svg class="vk-svg vk-svg-sm" style="width: 14px; height: 14px;" viewBox="0 0 24 24"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>
+                <span>OneDrive · edro@outlook.com</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="vk-row" style="gap: 8px; font-size: var(--text-xs); color: var(--text-muted);">
+            <svg class="vk-svg vk-svg-sm" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+            <span>148.2 KB</span>
+            <span style="opacity: 0.45;">|</span>
+            <svg class="vk-svg vk-svg-sm" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span>Descargada 28 nov · 2:18 PM</span>
+          </div>
+
+          <span class="vk-status-inline vk-status-mint" style="font-size: var(--text-sm);">
+            <svg class="vk-svg vk-svg-sm" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            Sin cambios locales pendientes
+          </span>
+
+          <div class="vk-row" style="gap: 8px; opacity: 0.48;">
+            <button type="button" class="vk-btn vk-btn-primary vk-btn-pill" style="flex: 1;" disabled>
+              <svg class="vk-svg vk-svg-sm" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+              Abrir
+            </button>
+            <button type="button" class="vk-btn vk-btn-sync vk-btn-pill" disabled>
+              <svg class="vk-svg vk-svg-sm" viewBox="0 0 24 24"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>
+              Sincronizar
+            </button>
+            <button type="button" class="vk-icon-btn" style="background: var(--bg-surface-muted);" disabled aria-label="Opciones">
+              <svg class="vk-svg" viewBox="0 0 24 24"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="vk-card vk-card-compact">
+          <div class="vk-row">
+            <svg class="vk-svg vk-status-accent" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <div class="vk-col">
+              <p class="vk-item-title">Registro de operaciones (sin secretos)</p>
+              <p class="vk-item-meta">3 operaciones · Sin secretos</p>
+            </div>
+            <svg class="vk-svg" viewBox="0 0 24 24" style="color: var(--text-muted);"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+        </div>
+      </section>
+
+      <!-- STATE 4: EMPTY -->
+      <section data-state-view="empty" data-state-label="4. Vacío" class="stack">
+        <p class="vk-item-sub">Vaults guardados en este dispositivo para abrirlos sin internet.</p>
+        <div class="vk-card">
+          <div class="vk-empty">
+            <svg class="vk-svg vk-svg-lg" viewBox="0 0 24 24" style="color: var(--text-muted);"><path d="M22.61 16.95A5 5 0 0 0 18 10h-1.26a8 8 0 0 0-7.05-6M5 5a8 8 0 0 0 4 15h9a5 5 0 0 0 1.7-.3"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+            <h3>No hay copias sin conexión</h3>
+            <p>Descarga un archivo KDBX desde OneDrive para tener una copia cifrada disponible sin internet.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- STATE 5: DELETE CONFIRMATION DIALOG -->
+      <div
+        class="mockup-overlay vk-dialog-overlay"
+        data-state-view="delete-dialog"
+        data-state-label="5. Eliminar copia"
+        data-state-overlay="true"
+      >
+        <div class="vk-dialog">
+          <h2>¿Eliminar la copia local?</h2>
+          <p class="vk-item-sub">
+            Se quitará Personal.kdbx de este dispositivo. El archivo de OneDrive no se borrará. Para volver a abrirlo sin conexión tendrás que descargarlo otra vez.
+          </p>
+          <div class="vk-dialog-actions">
+            <button type="button" class="vk-btn vk-btn-text" data-set-state="default">Cancelar</button>
+            <button type="button" class="vk-btn vk-btn-danger-text" data-set-state="empty">Eliminar</button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <nav class="vk-bottom-nav" aria-label="Navegación principal">
+      <a href="01-unlock.html" class="vk-nav-item is-active">
+        <span class="vk-nav-pill">
+          <svg class="vk-svg" viewBox="0 0 24 24"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/></svg>
+        </span>
+        <span>Vault</span>
+      </a>
+      <a href="09-generator.html" class="vk-nav-item">
+        <span class="vk-nav-pill">
+          <svg class="vk-svg" viewBox="0 0 24 24"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></svg>
+        </span>
+        <span>Generador</span>
+      </a>
+      <a href="10-settings.html" class="vk-nav-item">
+        <span class="vk-nav-pill">
+          <svg class="vk-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </span>
+        <span>Ajustes</span>
+      </a>
+    </nav>
+
+    <script src="../mockup-shell.js"></script>
+  </body>
+</html>

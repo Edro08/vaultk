@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>01 · Desbloquear — Vaultk</title>
+    <link rel="stylesheet" href="../tokens.css" />
+    <link rel="stylesheet" href="../mockup-shell.css" />
+    <link rel="stylesheet" href="../vaultk.css" />
+  </head>
+  <body class="mockup-screen">
+    <header class="vk-header">
+      <div class="vk-header-title-wrap">
+        <h1 class="vk-header-title">Desbloquear vault</h1>
+      </div>
+    </header>
+
+    <main class="vk-main">
+      <!-- STATE 1: DEFAULT (Vault seleccionado con biometría) -->
+      <section data-state-view="default" data-state-label="1. Vault seleccionado" class="stack">
+        <a href="02-open-vault.html" class="vk-card vk-card-interactive">
+          <div class="vk-row">
+            <div class="vk-tile">
+              <svg class="vk-svg" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+            </div>
+            <div class="vk-col">
+              <p class="vk-item-title">Personal.kdbx</p>
+              <p class="vk-item-meta">OneDrive · copia privada</p>
+              <p class="vk-item-meta">Última apertura: Hoy, 14:22</p>
+              <span class="vk-status-inline vk-status-accent">Estado: Bloqueado</span>
+            </div>
+            <svg class="vk-svg vk-status-accent" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+          </div>
+        </a>
+
+        <div class="vk-card">
+          <div class="vk-row">
+            <div class="vk-tile">
+              <svg class="vk-svg" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <p class="vk-item-sub" style="color: var(--text-primary); flex: 1;">
+              Protegido con Android Keystore. Puedes desbloquear con tu huella o llave maestra.
+            </p>
+          </div>
+        </div>
+
+        <div class="stack" style="gap: 14px; margin-top: 4px;">
+          <h2 class="vk-item-title" style="font-size: var(--text-lg);">Llave maestra</h2>
+          <div class="vk-field-box is-focused">
+            <input
+              type="password"
+              class="vk-field-input"
+              value="••••••••••••"
+              aria-label="Introduce tu llave maestra"
+              readonly
+            />
+            <button type="button" class="vk-icon-btn is-muted" aria-label="Mostrar contraseña" style="width: 32px; height: 32px;">
+              <svg class="vk-svg vk-svg-sm" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+          <a href="06-vault-content.html" class="vk-btn vk-btn-primary vk-btn-full">
+            Desbloquear
+          </a>
+        </div>
+
+        <div class="vk-empty" style="padding: 18px 12px 8px;">
+          <svg class="vk-svg vk-svg-lg vk-status-accent" viewBox="0 0 24 24"><path d="M12 11c0 3.517-1.009 6.799-2.753 9.571m-3.44-2.04l.054-.09A13.916 13.916 0 0 0 8 11a4 4 0 1 1 8 0c0 1.017-.07 2.019-.203 3m-2.118 6.844A21.88 21.88 0 0 0 15.171 17m3.839 1.132c.645-2.266.99-4.659.99-7.132A8 8 0 0 0 8 4.07M3 15.364c.64-1.319 1-2.8 1-4.364 0-1.457.39-2.823 1.07-4"/></svg>
+          <h3>Desbloqueo con huella</h3>
+          <p>Listo para desbloquear Personal.kdbx con biometría fuerte.</p>
+          <a href="06-vault-content.html" class="vk-btn vk-btn-primary vk-btn-pill">
+            Usar huella
+          </a>
+        </div>
+      </section>
+
+      <!-- STATE 2: OPENING (Descifrando Argon2 + cronómetro) -->
+      <section data-state-view="opening" data-state-label="2. Descifrando" class="stack">
+        <a href="02-open-vault.html" class="vk-card vk-card-interactive">
+          <div class="vk-row">
+            <div class="vk-tile">
+              <svg class="vk-svg" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+            </div>
+            <div class="vk-col">
+              <p class="vk-item-title">Personal.kdbx</p>
+              <p class="vk-item-meta">OneDrive · copia privada</p>
+              <p class="vk-item-meta">Última apertura: Hoy, 14:22</p>
+              <span class="vk-status-inline vk-status-accent">Estado: Bloqueado</span>
+            </div>
+            <svg class="vk-svg vk-status-accent" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+          </div>
+        </a>
+
+        <div class="vk-card">
+          <div class="vk-row">
+            <div class="vk-tile">
+              <svg class="vk-svg" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <p class="vk-item-sub" style="color: var(--text-primary); flex: 1;">
+              Protegido con Android Keystore. Puedes desbloquear con tu huella o llave maestra.
+            </p>
+          </div>
+        </div>
+
+        <div class="stack" style="gap: 14px; margin-top: 4px;">
+          <h2 class="vk-item-title" style="font-size: var(--text-lg);">Llave maestra</h2>
+          <div class="vk-field-box">
+            <input type="password" class="vk-field-input" value="••••••••••••" disabled />
+          </div>
+          <button type="button" class="vk-btn vk-btn-primary vk-btn-full" style="opacity: 0.45;" disabled>
+            Desbloquear
+          </button>
+
+          <div class="vk-empty" style="padding: 12px 8px;">
+            <div class="vk-row" style="justify-content: center;">
+              <div class="vk-spinner"></div>
+              <strong style="font-size: var(--text-base);">Abriendo vault…</strong>
+            </div>
+            <div style="font-size: 26px; font-weight: 700; font-family: var(--font-mono); letter-spacing: 0.04em;">
+              00:01.4
+            </div>
+            <p>Derivando clave KDBX (Argon2id)</p>
+          </div>
+        </div>
+
+        <div class="vk-empty" style="padding: 12px 12px 8px;">
+          <svg class="vk-svg vk-svg-lg vk-status-accent" viewBox="0 0 24 24"><path d="M12 11c0 3.517-1.009 6.799-2.753 9.571m-3.44-2.04l.054-.09A13.916 13.916 0 0 0 8 11a4 4 0 1 1 8 0c0 1.017-.07 2.019-.203 3m-2.118 6.844A21.88 21.88 0 0 0 15.171 17m3.839 1.132c.645-2.266.99-4.659.99-7.132A8 8 0 0 0 8 4.07M3 15.364c.64-1.319 1-2.8 1-4.364 0-1.457.39-2.823 1.07-4"/></svg>
+          <h3>Desbloqueo con huella</h3>
+          <p>Listo para desbloquear Personal.kdbx con biometría fuerte.</p>
+          <button type="button" class="vk-btn vk-btn-primary vk-btn-pill" style="opacity: 0.45;" disabled>
+            Usar huella
+          </button>
+        </div>
+      </section>
+
+      <!-- STATE 3: EMPTY (Sin vault seleccionado) -->
+      <section data-state-view="empty" data-state-label="3. Sin vault" class="stack">
+        <div class="vk-card">
+          <div class="vk-empty">
+            <div class="vk-tile vk-tile-circle">
+              <svg class="vk-svg vk-svg-lg" viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+            </div>
+            <h3>Ningún vault seleccionado</h3>
+            <p>Elige un archivo KDBX de tu dispositivo o conecta OneDrive para abrir tu bóveda.</p>
+            <a href="02-open-vault.html" class="vk-btn vk-btn-primary" style="margin-top: 6px;">
+              <svg class="vk-svg vk-svg-sm" viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+              Seleccionar vault
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- STATE 4: ERROR (Toast flotante sobre estado default) -->
+      <div
+        data-state-view="error"
+        data-state-label="4. Llave incorrecta"
+        data-state-overlay="true"
+        style="position: fixed; inset: 0; pointer-events: none; z-index: 30;"
+      >
+        <div class="vk-toast" style="pointer-events: auto;">
+          <svg class="vk-svg vk-status-error" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          <p class="vk-item-sub" style="color: var(--text-primary); flex: 1;">
+            Llave maestra incorrecta. Verifica tu contraseña e inténtalo de nuevo.
+          </p>
+          <button type="button" class="vk-icon-btn is-muted" data-set-state="default" aria-label="Cerrar" style="width: 28px; height: 28px;">
+            <svg class="vk-svg vk-svg-sm" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <nav class="vk-bottom-nav" aria-label="Navegación principal">
+      <a href="01-unlock.html" class="vk-nav-item is-active">
+        <span class="vk-nav-pill">
+          <svg class="vk-svg" viewBox="0 0 24 24"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/></svg>
+        </span>
+        <span>Vault</span>
+      </a>
+      <a href="09-generator.html" class="vk-nav-item">
+        <span class="vk-nav-pill">
+          <svg class="vk-svg" viewBox="0 0 24 24"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></svg>
+        </span>
+        <span>Generador</span>
+      </a>
+      <a href="10-settings.html" class="vk-nav-item">
+        <span class="vk-nav-pill">
+          <svg class="vk-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </span>
+        <span>Ajustes</span>
+      </a>
+    </nav>
+
+    <script src="../mockup-shell.js"></script>
+  </body>
+</html>

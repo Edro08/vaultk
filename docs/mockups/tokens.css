@@ -1,0 +1,135 @@
+/* ==========================================================================
+   Vaultk Design Tokens — Snow & Electric Indigo (Light) / Electric Indigo & Obsidian OLED (Dark)
+   Extracted from app/src/main/java/com/edro08/vaultk/ui/theme/{Color,Theme,Type,Dimensions}.kt
+   ========================================================================== */
+
+:root {
+  /* Typography (VaultkTypography) */
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter,
+    "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --text-xs: 0.75rem;    /* 12sp — labelMedium */
+  --text-sm: 0.875rem;   /* 14sp — bodyMedium / labelLarge */
+  --text-base: 1rem;     /* 16sp — bodyLarge */
+  --text-lg: 1.125rem;   /* 18sp — titleMedium */
+  --text-xl: 1.375rem;   /* 22sp — titleLarge */
+  --text-2xl: 1.75rem;   /* 28sp — headlineMedium */
+
+  /* Spacing scale (VaultkSpacing) */
+  --space-1: 0.25rem;    /* 4dp — tiny */
+  --space-2: 0.5rem;     /* 8dp — small */
+  --space-3: 0.75rem;    /* 12dp — medium */
+  --space-4: 1rem;       /* 16dp — normal */
+  --space-5: 1.25rem;    /* 20dp */
+  --space-6: 1.5rem;     /* 24dp — large */
+  --space-8: 2rem;       /* 32dp — extraLarge */
+
+  /* Radii (VaultkShapes) */
+  --radius-sm: 8px;      /* extraSmall */
+  --radius-md: 12px;     /* small */
+  --radius-lg: 16px;     /* medium */
+  --radius-xl: 20px;     /* large */
+  --radius-2xl: 28px;    /* extraLarge */
+  --radius-full: 9999px;
+
+  /* Light Theme — Snow & Electric Indigo */
+  --bg-canvas: #f8f9fb;
+  --bg-surface: #ffffff;
+  --bg-surface-muted: #f4f4f6;
+  --bg-elevated: #ffffff;
+
+  --text-primary: #09090b;
+  --text-secondary: #4b5563;
+  --text-muted: #6b7280;
+  --text-on-accent: #ffffff;
+
+  --border-subtle: #e5e7eb;
+  --border-strong: #e4d7fc;
+
+  /* Brand Accents (Vaultk Logo) */
+  --accent-primary: #582bf5;
+  --accent-primary-hover: #4b25e8;
+  --accent-soft: #f0ebfe;
+
+  /* Vaultk Custom Tokens */
+  --vk-tile-bg: #f0ebfe;
+  --vk-tile-border: #e4d7fc;
+  --vk-tile-tint: #582bf5;
+  --vk-secondary: #582bf5;
+  --vk-nav-pill: #ede8fe;
+  --vk-nav-active-fg: #582bf5;
+  --vk-input-bg: #ffffff;
+  --vk-input-border: #e5e7eb;
+  --vk-btn-sec-bg: #f4f4f5;
+  --vk-btn-sec-border: #e4e4e7;
+  --vk-sheet-bg: #ffffff;
+  --vk-sync-bg: #ecfdf5;
+  --vk-sync-border: #a7f3d0;
+  --vk-sync-fg: #059669;
+
+  /* Semantic Status */
+  --status-success: #10b981;
+  --status-success-soft: #dcfce7;
+  --status-mint: #059669;
+  --status-warning: #d97706;
+  --status-warning-soft: #fef3c7;
+  --status-error: #ef4444;
+  --status-error-soft: #fee2e2;
+
+  /* Skeleton & Shadows */
+  --skeleton-base: #e5e7eb;
+  --skeleton-shine: #f4f4f6;
+  --shadow-sm: 0 1px 2px rgba(9, 9, 11, 0.05);
+  --shadow-md: 0 8px 24px rgba(9, 9, 11, 0.1);
+  --shadow-frame: 0 24px 60px rgba(9, 9, 11, 0.18);
+}
+
+[data-theme="dark"] {
+  /* Dark Theme — Electric Indigo & Obsidian (OLED Pure Black) */
+  --bg-canvas: #000000;
+  --bg-surface: #131316;
+  --bg-surface-muted: #1a1a1e;
+  --bg-elevated: #18181f;
+
+  --text-primary: #ffffff;
+  --text-secondary: #d4d4d8;
+  --text-muted: #a1a1aa;
+  --text-on-accent: #ffffff;
+
+  --border-subtle: #23222b;
+  --border-strong: #332763;
+
+  --accent-primary: #582bf5;
+  --accent-primary-hover: #7c3bfc;
+  --accent-soft: #1e1738;
+
+  --vk-tile-bg: #1e1738;
+  --vk-tile-border: #332763;
+  --vk-tile-tint: #c185fc;
+  --vk-secondary: #c185fc;
+  --vk-nav-pill: #221846;
+  --vk-nav-active-fg: #c185fc;
+  --vk-input-bg: #0d0d10;
+  --vk-input-border: #23222b;
+  --vk-btn-sec-bg: #1a1a1e;
+  --vk-btn-sec-border: #2e2b3d;
+  --vk-sheet-bg: #141422;
+  --vk-sync-bg: #1b382b;
+  --vk-sync-border: #265c43;
+  --vk-sync-fg: #44db98;
+
+  --status-success: #10b981;
+  --status-success-soft: rgba(16, 185, 129, 0.16);
+  --status-mint: #44db98;
+  --status-warning: #fbbf24;
+  --status-warning-soft: rgba(251, 191, 36, 0.16);
+  --status-error: #ef4444;
+  --status-error-soft: rgba(239, 68, 68, 0.16);
+
+  --skeleton-base: #1a1a1e;
+  --skeleton-shine: #272730;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.65);
+  --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.8);
+  --shadow-frame: 0 28px 70px rgba(0, 0, 0, 0.9);
+}
