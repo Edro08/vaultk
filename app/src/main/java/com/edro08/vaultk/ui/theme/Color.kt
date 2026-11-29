@@ -33,6 +33,8 @@ internal val SecondaryButtonBorder = Color(0xFF2E2B3D)
 
 // Estados de feedback
 internal val StatusGreen = Color(0xFF10B981)
+internal val StatusAmber = Color(0xFFFBBF24)
+internal val StatusAmberLight = Color(0xFFD97706)
 internal val StatusRed = Color(0xFFEF4444)
 
 // Paleta Inspirada en el Icono Oficial de Vaultk (Tema Claro: Snow & Electric Indigo)

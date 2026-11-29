@@ -462,9 +462,9 @@ fun PasswordGeneratorScreen(modifier: Modifier = Modifier, onUse: ((String) -> U
             }
             val strengthColor = when {
                 level <= 1 -> MaterialTheme.colorScheme.error
-                level <= 3 -> Color(0xFFFBBF24)
+                level <= 3 -> customColors.statusWarning
                 level == 4 -> Color(0xFF34D399)
-                else -> Color(0xFF10B981)
+                else -> MaterialTheme.colorScheme.tertiary
             }
             val strengthText = stringResource(when {
                 level <= 1 -> R.string.generator_weak
