@@ -23,6 +23,7 @@ data class VaultkCustomColors(
     val inputBorder: Color,
     val inputBorderFocused: Color,
     val textMuted: Color,
+    val statusWarning: Color,
 )
 
 val LocalVaultkCustomColors = staticCompositionLocalOf {
@@ -38,6 +39,7 @@ val LocalVaultkCustomColors = staticCompositionLocalOf {
         inputBorder = VaultBorder,
         inputBorderFocused = VaultIndigo,
         textMuted = ZincDark,
+        statusWarning = StatusAmber,
     )
 }
 
@@ -107,6 +109,7 @@ fun VaultkTheme(
             inputBorder = VaultBorder,
             inputBorderFocused = VaultIndigo,
             textMuted = ZincDark,
+            statusWarning = StatusAmber,
         )
     } else {
         VaultkCustomColors(
@@ -121,6 +124,7 @@ fun VaultkTheme(
             inputBorder = LightBorder,
             inputBorderFocused = VaultIndigo,
             textMuted = LightTextSecondary,
+            statusWarning = StatusAmberLight,
         )
     }
 
