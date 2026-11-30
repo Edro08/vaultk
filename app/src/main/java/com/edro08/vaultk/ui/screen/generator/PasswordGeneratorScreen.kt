@@ -132,7 +132,7 @@ fun PasswordGeneratorScreen(modifier: Modifier = Modifier, onUse: ((String) -> U
     fun update(newOptions: PasswordOptions) {
         options = newOptions
         if (generated != null && valid) {
-            generated = PasswordGenerator.generate(newOptions.copy(length = length ?: newOptions.length))
+            generated = PasswordGenerator.generate(newOptions.copy(length = length))
         }
     }
 

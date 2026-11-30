@@ -66,7 +66,7 @@ class VaultSelectionStore(context: Context) : VaultSelection {
                 .put("selectedAt", record.selectedAt).apply { record.openedAt?.let { put("openedAt", it) } })
         }
         preferences.edit().putString("recent", array.toString())
-            .putString("current_uri", currentUri?.toString()).apply()
+            .putString("current_uri", currentUri).apply()
     }
 
     override fun hasReadPermission(reference: String): Boolean {

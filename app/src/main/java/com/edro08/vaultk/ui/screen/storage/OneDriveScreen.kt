@@ -48,10 +48,11 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SheetValue
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.rememberModalBottomSheetState
+import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -115,7 +116,10 @@ fun OneDriveScreen(
 
     var localCopies by remember { mutableStateOf<List<CloudCopy>>(emptyList()) }
     var selectedFileForDetails by remember { mutableStateOf<CloudDriveItem?>(null) }
-    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+    val sheetState = rememberBottomSheetState(
+        initialValue = SheetValue.Hidden,
+        confirmValueChange = { it != SheetValue.PartiallyExpanded },
+    )
 
     var downloading by remember { mutableStateOf<CloudDriveItem?>(null) }
     var downloadedItemName by remember { mutableStateOf<String?>(null) }
@@ -887,7 +891,7 @@ fun OneDriveScreen(
                         Button(
                             onClick = {
                                 selectedFileForDetails = null
-                                matchingCopy?.let { onSelectCopy(it) }
+                                onSelectCopy(matchingCopy)
                             },
                             modifier = Modifier.weight(1f).height(48.dp),
                             shape = RoundedCornerShape(24.dp),
