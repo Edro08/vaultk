@@ -142,6 +142,7 @@
     <string name="cloud_copies_sync_downloaded">Se descargaron cambios remotos de OneDrive.</string>
     <string name="cloud_copies_sync_error">No se pudo consultar OneDrive. Puedes seguir usando esta copia privada sin conexión.</string>
     <string name="cloud_copies_sync_pending_offline">No se pudo conectar con OneDrive. Tus cambios siguen guardados localmente para subirlos después.</string>
+    <string name="cloud_copies_saved_pending">Cambios guardados localmente. Pendiente de sincronizar con OneDrive.</string>
     <string name="cloud_conflict_versions">Versión local: %1$s (base %2$s) · Versión en OneDrive: %3$s (%4$s)</string>
     <string name="cloud_conflict_keep_local">Conservar versión local</string>
     <string name="cloud_conflict_use_remote">Usar versión de OneDrive</string>
