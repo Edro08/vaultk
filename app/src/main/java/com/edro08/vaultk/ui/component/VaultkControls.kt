@@ -31,8 +31,7 @@ import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.SheetValue
-import androidx.compose.material3.rememberBottomSheetState
+import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -223,12 +222,11 @@ fun VaultkBottomNavigation(selected: VaultkDestination, onSelect: (VaultkDestina
 @Composable
 fun VaultkBottomSheet(onDismiss: () -> Unit, skipPartiallyExpanded: Boolean = false,
     content: @Composable () -> Unit) {
+    @Suppress("DEPRECATION")
+    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = skipPartiallyExpanded)
     ModalBottomSheet(
         onDismissRequest = onDismiss,
-        sheetState = rememberBottomSheetState(
-            initialValue = SheetValue.Hidden,
-            confirmValueChange = { !skipPartiallyExpanded || it != SheetValue.PartiallyExpanded },
-        ),
+        sheetState = sheetState,
         containerColor = MaterialTheme.colorScheme.surface,
         shape = MaterialTheme.shapes.extraLarge,
     ) { content() }
