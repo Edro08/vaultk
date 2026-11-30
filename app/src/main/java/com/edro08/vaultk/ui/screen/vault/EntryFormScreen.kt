@@ -88,10 +88,8 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import com.edro08.vaultk.R
 import com.edro08.vaultk.domain.security.Totp
@@ -102,6 +100,7 @@ import com.edro08.vaultk.ui.component.VaultkHeader
 import com.edro08.vaultk.ui.component.VaultkBottomNavigation
 import com.edro08.vaultk.ui.component.VaultkDestination
 import com.edro08.vaultk.ui.component.VaultkIconTile
+import com.edro08.vaultk.ui.component.VaultkSecureOutlinedField
 import com.edro08.vaultk.ui.theme.VaultkSpacing
 import com.google.mlkit.vision.barcode.common.Barcode
 import com.google.mlkit.vision.codescanner.GmsBarcodeScannerOptions
@@ -291,23 +290,15 @@ fun EntryFormScreen(groupName: String, onSave: (EntryFormData) -> Unit, onBack: 
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth()
                 )
-                OutlinedTextField(
+                VaultkSecureOutlinedField(
                     value = password,
                     onValueChange = { password = it },
-                    label = { Text(stringResource(R.string.detail_password)) },
+                    label = stringResource(R.string.detail_password),
+                    visible = passwordVisible,
+                    onToggleVisible = { passwordVisible = !passwordVisible },
                     leadingIcon = {
                         Icon(Icons.Default.Key, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
                     },
-                    visualTransformation = if (passwordVisible) VisualTransformation.None else PasswordVisualTransformation(),
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password, autoCorrectEnabled = false),
-                    trailingIcon = {
-                        IconButton(onClick = { passwordVisible = !passwordVisible }) {
-                            Icon(if (passwordVisible) Icons.Default.VisibilityOff else Icons.Default.Visibility,
-                                stringResource(if (passwordVisible) R.string.common_hide_password else R.string.common_show_password))
-                        }
-                    },
-                    singleLine = true,
-                    modifier = Modifier.fillMaxWidth()
                 )
                 Row(Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(VaultkSpacing.small)) {
@@ -462,24 +453,16 @@ fun EntryFormScreen(groupName: String, onSave: (EntryFormData) -> Unit, onBack: 
                     Icon(Icons.Default.Add, null)
                     Text(stringResource(R.string.form_add_field), modifier = Modifier.padding(start = VaultkSpacing.small))
                 }
-                OutlinedTextField(
+                VaultkSecureOutlinedField(
                     value = otpInput,
                     onValueChange = { otpInput = it },
-                    label = { Text(stringResource(R.string.form_totp_secret)) },
-                    placeholder = { Text(stringResource(R.string.form_totp_hint)) },
+                    label = stringResource(R.string.form_totp_secret),
+                    placeholder = stringResource(R.string.form_totp_hint),
+                    visible = otpVisible,
+                    onToggleVisible = { otpVisible = !otpVisible },
                     leadingIcon = {
                         Icon(Icons.Default.Timer, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
                     },
-                    visualTransformation = if (otpVisible) VisualTransformation.None else PasswordVisualTransformation(),
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password, autoCorrectEnabled = false),
-                    trailingIcon = {
-                        IconButton(onClick = { otpVisible = !otpVisible }) {
-                            Icon(if (otpVisible) Icons.Default.VisibilityOff else Icons.Default.Visibility,
-                                stringResource(if (otpVisible) R.string.common_hide_password else R.string.common_show_password))
-                        }
-                    },
-                    singleLine = true,
-                    modifier = Modifier.fillMaxWidth()
                 )
                 if (!otpValid) Text(stringResource(R.string.form_invalid_totp), color = MaterialTheme.colorScheme.error)
                 val invalidQr = stringResource(R.string.form_invalid_totp_qr)
@@ -508,23 +491,15 @@ fun EntryFormScreen(groupName: String, onSave: (EntryFormData) -> Unit, onBack: 
                 }, modifier = Modifier.fillMaxWidth()) {
                     Text(stringResource(R.string.form_scan_totp_qr))
                 }
-                OutlinedTextField(
+                VaultkSecureOutlinedField(
                     value = pin,
                     onValueChange = { pin = it },
-                    label = { Text(stringResource(R.string.form_pin)) },
+                    label = stringResource(R.string.form_pin),
+                    visible = pinVisible,
+                    onToggleVisible = { pinVisible = !pinVisible },
                     leadingIcon = {
                         Icon(Icons.Default.Lock, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
                     },
-                    visualTransformation = if (pinVisible) VisualTransformation.None else PasswordVisualTransformation(),
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password, autoCorrectEnabled = false),
-                    trailingIcon = {
-                        IconButton(onClick = { pinVisible = !pinVisible }) {
-                            Icon(if (pinVisible) Icons.Default.VisibilityOff else Icons.Default.Visibility,
-                                stringResource(if (pinVisible) R.string.common_hide_password else R.string.common_show_password))
-                        }
-                    },
-                    singleLine = true,
-                    modifier = Modifier.fillMaxWidth()
                 )
             }
             FormSection(stringResource(R.string.form_attachments), stringResource(R.string.form_attachments_subtitle),
@@ -651,10 +626,12 @@ fun EntryFormScreen(groupName: String, onSave: (EntryFormData) -> Unit, onBack: 
             Column(verticalArrangement = Arrangement.spacedBy(VaultkSpacing.medium)) {
                 OutlinedTextField(customName, { customName = it },
                     label = { Text(stringResource(R.string.form_field_name)) }, modifier = Modifier.fillMaxWidth())
-                OutlinedTextField(customValue, { customValue = it },
-                    label = { Text(stringResource(R.string.form_field_value)) }, modifier = Modifier.fillMaxWidth(),
-                    visualTransformation = if (customProtected) PasswordVisualTransformation() else VisualTransformation.None,
-                    keyboardOptions = if (customProtected) KeyboardOptions(keyboardType = KeyboardType.Password, autoCorrectEnabled = false) else KeyboardOptions.Default)
+                VaultkSecureOutlinedField(
+                    value = customValue,
+                    onValueChange = { customValue = it },
+                    label = stringResource(R.string.form_field_value),
+                    visible = !customProtected,
+                )
                 Row(Modifier.fillMaxWidth().toggleable(value = customProtected,
                     role = Role.Checkbox, onValueChange = { customProtected = it }),
                     verticalAlignment = Alignment.CenterVertically) {

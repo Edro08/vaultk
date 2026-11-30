@@ -31,8 +31,7 @@ import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.SheetValue
-import androidx.compose.material3.rememberBottomSheetState
+import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -47,10 +46,17 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.foundation.text.input.TextObfuscationMode
+import androidx.compose.foundation.text.input.rememberTextFieldState
+import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
+import androidx.compose.material3.OutlinedSecureTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.snapshotFlow
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import com.edro08.vaultk.ui.theme.VaultkSpacing
 import com.edro08.vaultk.R
@@ -116,22 +122,60 @@ fun PasswordField(
     label: String? = null,
 ) {
     var visible by remember { mutableStateOf(false) }
-    OutlinedTextField(
+    VaultkSecureOutlinedField(
         value = value,
         onValueChange = onValueChange,
-        label = { Text(label ?: stringResource(R.string.common_password)) },
-        singleLine = true,
-        visualTransformation = if (visible) VisualTransformation.None else PasswordVisualTransformation(),
+        label = label ?: stringResource(R.string.common_password),
+        visible = visible,
+        onToggleVisible = { visible = !visible },
+        shape = MaterialTheme.shapes.small,
+        modifier = modifier,
+    )
+}
+
+@Composable
+fun VaultkSecureOutlinedField(
+    value: String,
+    onValueChange: (String) -> Unit,
+    label: String,
+    visible: Boolean,
+    modifier: Modifier = Modifier,
+    placeholder: String? = null,
+    leadingIcon: (@Composable () -> Unit)? = null,
+    onToggleVisible: (() -> Unit)? = null,
+    shape: Shape = OutlinedTextFieldDefaults.shape,
+) {
+    val state = rememberTextFieldState(initialText = value)
+    val latestValue by rememberUpdatedState(value)
+    val latestOnValueChange by rememberUpdatedState(onValueChange)
+    LaunchedEffect(value) {
+        if (state.text.toString() != value) {
+            state.setTextAndPlaceCursorAtEnd(value)
+        }
+    }
+    LaunchedEffect(state) {
+        snapshotFlow { state.text.toString() }.collect { current ->
+            if (current != latestValue) latestOnValueChange(current)
+        }
+    }
+    OutlinedSecureTextField(
+        state = state,
+        label = { Text(label) },
+        placeholder = placeholder?.let { { Text(it) } },
+        leadingIcon = leadingIcon,
+        textObfuscationMode = if (visible) TextObfuscationMode.Visible else TextObfuscationMode.Hidden,
         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password, autoCorrectEnabled = false),
-        trailingIcon = {
-            IconButton(onClick = { visible = !visible }) {
-                Icon(
-                    if (visible) Icons.Default.VisibilityOff else Icons.Default.Visibility,
-                    contentDescription = stringResource(if (visible) R.string.common_hide_password else R.string.common_show_password),
-                )
+        trailingIcon = onToggleVisible?.let { toggle ->
+            {
+                IconButton(onClick = toggle) {
+                    Icon(
+                        if (visible) Icons.Default.VisibilityOff else Icons.Default.Visibility,
+                        contentDescription = stringResource(if (visible) R.string.common_hide_password else R.string.common_show_password),
+                    )
+                }
             }
         },
-        shape = MaterialTheme.shapes.small,
+        shape = shape,
         modifier = modifier.fillMaxWidth(),
     )
 }
@@ -178,12 +222,11 @@ fun VaultkBottomNavigation(selected: VaultkDestination, onSelect: (VaultkDestina
 @Composable
 fun VaultkBottomSheet(onDismiss: () -> Unit, skipPartiallyExpanded: Boolean = false,
     content: @Composable () -> Unit) {
+    @Suppress("DEPRECATION")
+    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = skipPartiallyExpanded)
     ModalBottomSheet(
         onDismissRequest = onDismiss,
-        sheetState = rememberBottomSheetState(
-            initialValue = SheetValue.Hidden,
-            confirmValueChange = { !skipPartiallyExpanded || it != SheetValue.PartiallyExpanded },
-        ),
+        sheetState = sheetState,
         containerColor = MaterialTheme.colorScheme.surface,
         shape = MaterialTheme.shapes.extraLarge,
     ) { content() }
