@@ -552,8 +552,8 @@ class MainActivity : FragmentActivity() {
                             val updated = graph.cloudCopies.selected()
                             cloudSelected = updated
                             if (updated != null) {
-                                val reloadResult = sessionController.withKey { key ->
-                                    scope.launch {
+                                scope.launch {
+                                    val reloadResult = sessionController.withKeyAsync { key ->
                                         try {
                                             val (reloaded, hash) = graph.cloudCopies.openVersioned(updated.id, key)
                                             if (cloudSelected?.id == updated.id && opened != null) {
@@ -564,8 +564,8 @@ class MainActivity : FragmentActivity() {
                                             lockVault()
                                         }
                                     }
+                                    if (reloadResult == null) lockVault()
                                 }
-                                if (reloadResult == null) lockVault()
                             }
                         },
                         onViewStatus = if (isCloud) {
@@ -589,8 +589,8 @@ class MainActivity : FragmentActivity() {
                                 if (copy == null || original == null) {
                                     complete(getString(R.string.save_error_write))
                                 } else {
-                                    val saveResult = sessionController.withKeyAndBaseline { key, hash ->
-                                        saveJob = scope.launch {
+                                    saveJob = scope.launch {
+                                        val saveResult = sessionController.withKeyAndBaselineAsync { key, hash ->
                                             try {
                                                 val (saved, fingerprint) = graph.saveCloudCopyLocally(
                                                     copy.id, hash, key, original, changed)
@@ -608,9 +608,9 @@ class MainActivity : FragmentActivity() {
                                                 complete(getString(R.string.save_error_write))
                                             }
                                         }
-                                    }
-                                    if (saveResult == null) {
-                                        complete(getString(R.string.save_error_write))
+                                        if (saveResult == null) {
+                                            complete(getString(R.string.save_error_write))
+                                        }
                                     }
                                 }
                             }
@@ -623,8 +623,8 @@ class MainActivity : FragmentActivity() {
                                     original == null) {
                                     complete(getString(R.string.save_error_write))
                                 } else {
-                                    val saveResult = sessionController.withKeyAndBaseline { key, hash ->
-                                        saveJob = scope.launch {
+                                    saveJob = scope.launch {
+                                        val saveResult = sessionController.withKeyAndBaselineAsync { key, hash ->
                                             try {
                                                 val (saved, fingerprint) = saveLocalVault(
                                                     VaultId(requireNotNull(source.uri.path)), hash, key, original, changed
@@ -642,9 +642,9 @@ class MainActivity : FragmentActivity() {
                                                 complete(getString(R.string.save_error_write))
                                             }
                                         }
-                                    }
-                                    if (saveResult == null) {
-                                        complete(getString(R.string.save_error_write))
+                                        if (saveResult == null) {
+                                            complete(getString(R.string.save_error_write))
+                                        }
                                     }
                                 }
                             }

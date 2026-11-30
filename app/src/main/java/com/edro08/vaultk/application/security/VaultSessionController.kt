@@ -100,10 +100,42 @@ class VaultSessionController(
     }
 
     /**
+     * Executes a suspending block with a safe temporary clone of the master key.
+     * Guarantees zero-filling of the clone after the suspending block finishes.
+     */
+    suspend fun <T> withKeyAsync(block: suspend (CharArray) -> T): T? {
+        val key = sessionKey?.copyOf() ?: return null
+        return try {
+            block(key)
+        } finally {
+            key.fill('\u0000')
+        }
+    }
+
+    /**
      * Executes a block with temporary clones of both master key and fingerprint baseline.
      * Guarantees zero-filling of both clones immediately in a finally block.
      */
     fun <T> withKeyAndBaseline(block: (CharArray, ByteArray) -> T): T? {
+        val key = sessionKey?.copyOf() ?: return null
+        val hash = baseline?.copyOf()
+        if (hash == null) {
+            key.fill('\u0000')
+            return null
+        }
+        return try {
+            block(key, hash)
+        } finally {
+            key.fill('\u0000')
+            hash.fill(0)
+        }
+    }
+
+    /**
+     * Executes a suspending block with temporary clones of both master key and fingerprint baseline.
+     * Guarantees zero-filling of both clones after the suspending block finishes.
+     */
+    suspend fun <T> withKeyAndBaselineAsync(block: suspend (CharArray, ByteArray) -> T): T? {
         val key = sessionKey?.copyOf() ?: return null
         val hash = baseline?.copyOf()
         if (hash == null) {

@@ -359,6 +359,9 @@ fun VaultContentScreen(content: VaultContent, fallbackName: String, onClose: () 
                             synchronize(active.id, handleSyncResult(false, false))
                         }
                     }
+                } else {
+                    syncFailed = false
+                    syncMessage = R.string.cloud_copies_saved_pending
                 }
             }
         }
@@ -656,56 +659,54 @@ fun VaultContentScreen(content: VaultContent, fallbackName: String, onClose: () 
             }
         },
     ) { insets ->
-        when {
-            entry != null -> EntryDetailScreen(
-                entry!!,
-                Modifier.padding(insets),
-                showDetails,
-                groupName = currentGroup.name.ifBlank { stringResource(R.string.content_root) }
-            ) { message ->
-                scope.launch { snackbar.showSnackbar(message) }
-            }
-            destination == VaultkDestination.Generator -> PasswordGeneratorScreen(
-                Modifier.padding(
-                    insets
-                ),
-                onUse = if (editable) {
-                    { password ->
-                        generatedPassword = password
-                        editingEntry = null
-                        entry = null
-                        destination = VaultkDestination.Vault
-                        formOpen = true
-                    }
-                } else null)
-            destination == VaultkDestination.Settings -> {
-                SettingsScreen(
-                    appearance,
-                    onAppearanceChange,
-                    biometricEnabled,
-                    onBiometricClick = {
-                        if (biometricEnabled) onDisableBiometric?.invoke()
-                        else if (onEnableBiometric != null) biometricDialogOpen = true
-                    },
-                    timeoutSeconds,
-                    { timeoutDialogOpen = true },
-                    clipboardSeconds,
-                    onClipboardChange,
-                    searchNotes,
-                    onSearchNotesChange,
+        Box(modifier = Modifier.fillMaxSize().padding(insets)) {
+            when {
+                entry != null -> EntryDetailScreen(
+                    entry!!,
+                    Modifier.fillMaxSize(),
                     showDetails,
-                    onShowDetailsChange,
-                    Modifier.padding(insets),
-                    fileAccessGranted,
-                    requestManageAccess,
-                    cloudAutoSync,
-                    onCloudAutoSyncChange,
-                    cloudAllowMetered,
-                    onCloudAllowMeteredChange
-                )
-            }
-            else -> Box(modifier = Modifier.fillMaxSize().padding(insets)) {
-                LazyColumn(
+                    groupName = currentGroup.name.ifBlank { stringResource(R.string.content_root) }
+                ) { message ->
+                    scope.launch { snackbar.showSnackbar(message) }
+                }
+                destination == VaultkDestination.Generator -> PasswordGeneratorScreen(
+                    Modifier.fillMaxSize(),
+                    onUse = if (editable) {
+                        { password ->
+                            generatedPassword = password
+                            editingEntry = null
+                            entry = null
+                            destination = VaultkDestination.Vault
+                            formOpen = true
+                        }
+                    } else null)
+                destination == VaultkDestination.Settings -> {
+                    SettingsScreen(
+                        appearance,
+                        onAppearanceChange,
+                        biometricEnabled,
+                        onBiometricClick = {
+                            if (biometricEnabled) onDisableBiometric?.invoke()
+                            else if (onEnableBiometric != null) biometricDialogOpen = true
+                        },
+                        timeoutSeconds,
+                        { timeoutDialogOpen = true },
+                        clipboardSeconds,
+                        onClipboardChange,
+                        searchNotes,
+                        onSearchNotesChange,
+                        showDetails,
+                        onShowDetailsChange,
+                        Modifier.fillMaxSize(),
+                        fileAccessGranted,
+                        requestManageAccess,
+                        cloudAutoSync,
+                        onCloudAutoSyncChange,
+                        cloudAllowMetered,
+                        onCloudAllowMeteredChange
+                    )
+                }
+                else -> LazyColumn(
                     modifier = Modifier.fillMaxSize(),
                     contentPadding = PaddingValues(
                         start = VaultkSpacing.normal, end = VaultkSpacing.normal,
@@ -864,6 +865,7 @@ fun VaultContentScreen(content: VaultContent, fallbackName: String, onClose: () 
                     }
                 }
             }
+            }
 
             val hasFab = destination == VaultkDestination.Vault && entry == null && editable && !saving && !syncing
             AnimatedVisibility(
@@ -905,7 +907,6 @@ fun VaultContentScreen(content: VaultContent, fallbackName: String, onClose: () 
                         }
                     )
                 }
-            }
         }
     }
     if (groupPickerOpen) {
